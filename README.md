@@ -12,62 +12,62 @@ Models ranked by their best run; click a model to see all its runs.
 
 <details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/qwen3.8-27b.md">Qwen3.8 27B</a></b> UD-IQ3_XXS — <b>68/100</b> PARTIAL (best of 2 runs: run 1) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen3.8-27b/run-1/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen3.8-27b/run-1/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen3.8-27b/run-1/game">Code</a></summary>
 
-| Run | Play | Score | Notes | Code | Run time | Context window | tok/s |
-|---|---|---|---|---|---|---|---|
-| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen3.8-27b/run-1/game/) | **68/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen3.8-27b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen3.8-27b/run-1/game) | 3 h 27 | 131K (KV q8_0) | 18.2 |
-| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen3.8-27b/run-2/game/) | **46/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen3.8-27b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen3.8-27b/run-2/game) | 3 h 38 | 131K (KV q8_0) | 23.5 |
+| Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen3.8-27b/run-1/game/) | **68/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen3.8-27b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen3.8-27b/run-1/game) | UD-IQ3_XXS | 3 h 27 | 131K (KV q8_0) | 18.2 |
+| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen3.8-27b/run-2/game/) | **46/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen3.8-27b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen3.8-27b/run-2/game) | UD-IQ3_XXS | 3 h 38 | 131K (KV q8_0) | 23.5 |
 
 </details>
 
 <details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/underdog-saluki-27b.md">Underdog Saluki 27B</a></b> IQ2 mix — <b>20/100</b> FAIL (best of 2 runs: run 1) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/underdog-saluki-27b/run-1/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/underdog-saluki-27b/run-1/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/underdog-saluki-27b/run-1/game">Code</a></summary>
 
-| Run | Play | Score | Notes | Code | Run time | Context window | tok/s |
-|---|---|---|---|---|---|---|---|
-| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/underdog-saluki-27b/run-1/game/) | **20/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/underdog-saluki-27b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/underdog-saluki-27b/run-1/game) | 2 h 45 | 262K (KV q4_0) | 41.6 |
-| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/underdog-saluki-27b/run-2/game/) | **0/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/underdog-saluki-27b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/underdog-saluki-27b/run-2/game) | 1 h 07 | 131K (KV q8_0) | 48.8 |
+| Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/underdog-saluki-27b/run-1/game/) | **20/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/underdog-saluki-27b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/underdog-saluki-27b/run-1/game) | IQ2 mix | 2 h 45 | 262K (KV q4_0) | 41.6 |
+| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/underdog-saluki-27b/run-2/game/) | **0/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/underdog-saluki-27b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/underdog-saluki-27b/run-2/game) | IQ2 mix | 1 h 07 | 131K (KV q8_0) | 48.8 |
 
 </details>
 
 <details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/gemma4-26b-a4b.md">Gemma 4 26B-A4B</a></b> UD-Q4_K_M — <b>16/100</b> FAIL (best of 2 runs: run 2) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/gemma4-26b-a4b/run-2/play/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/gemma4-26b-a4b/run-2/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/gemma4-26b-a4b/run-2/game">Code</a></summary>
 
-| Run | Play | Score | Notes | Code | Run time | Context window | tok/s |
-|---|---|---|---|---|---|---|---|
-| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/gemma4-26b-a4b/run-1/game/) | **11/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/gemma4-26b-a4b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/gemma4-26b-a4b/run-1/game) | 0 h 13 | 131K (KV q8_0) | 31.8 |
-| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/gemma4-26b-a4b/run-2/play/) | **16/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/gemma4-26b-a4b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/gemma4-26b-a4b/run-2/game) | 0 h 13 | 131K (KV q8_0) | 58.4 |
+| Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/gemma4-26b-a4b/run-1/game/) | **11/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/gemma4-26b-a4b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/gemma4-26b-a4b/run-1/game) | UD-Q4_K_M | 0 h 13 | 131K (KV q8_0) | 31.8 |
+| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/gemma4-26b-a4b/run-2/play/) | **16/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/gemma4-26b-a4b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/gemma4-26b-a4b/run-2/game) | UD-Q4_K_M | 0 h 13 | 131K (KV q8_0) | 58.4 |
 
 </details>
 
 <details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/nemotron3.5-lightning-30b-a3b.md">Nemotron 3.5 Lightning 30B-A3B</a></b> Q5_K_S — <b>14/100</b> FAIL (best of 2 runs: run 2) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-2/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-2/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-2/game">Code</a></summary>
 
-| Run | Play | Score | Notes | Code | Run time | Context window | tok/s |
-|---|---|---|---|---|---|---|---|
-| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-1/game/) | **0/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-1/game) | 0 h 20 | 131K (KV q8_0) | 53.0 |
-| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-2/game/) | **14/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-2/game) | 0 h 19 | 131K (KV q8_0) | 48.8 |
+| Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-1/game/) | **0/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-1/game) | Q5_K_S | 0 h 20 | 131K (KV q8_0) | 53.0 |
+| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-2/game/) | **14/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-2/game) | Q5_K_S | 0 h 19 | 131K (KV q8_0) | 48.8 |
 
 </details>
 
 <details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/muse-glimmer-30b.md">Muse Glimmer 30B</a></b> UD-IQ3_M — <b>13/100</b> FAIL (best of 1 run: run 1) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/muse-glimmer-30b/run-1/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/muse-glimmer-30b/run-1/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/muse-glimmer-30b/run-1/game">Code</a></summary>
 
-| Run | Play | Score | Notes | Code | Run time | Context window | tok/s |
-|---|---|---|---|---|---|---|---|
-| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/muse-glimmer-30b/run-1/game/) | **13/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/muse-glimmer-30b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/muse-glimmer-30b/run-1/game) | 0 h 11 | 131K (KV q8_0) | 35 |
+| Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/muse-glimmer-30b/run-1/game/) | **13/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/muse-glimmer-30b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/muse-glimmer-30b/run-1/game) | UD-IQ3_M | 0 h 11 | 131K (KV q8_0) | 35 |
 
 </details>
 
 <details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/minicpm-v4.7-35b-a3b.md">MiniCPM-V 4.7 35B-A3B</a></b> Q4_K_M — <b>3/100</b> FAIL (best of 1 run: run 1) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/game">Code</a></summary>
 
-| Run | Play | Score | Notes | Code | Run time | Context window | tok/s |
-|---|---|---|---|---|---|---|---|
-| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/game/) | **3/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/game) | 0 h 08 | 131K (KV q8_0) | 42 |
+| Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/game/) | **3/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/game) | Q4_K_M | 0 h 08 | 131K (KV q8_0) | 42 |
 
 </details>
 
 <details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/groot-19b-a3b.md">Groot 19B-A3B</a></b> i1-Q4_K_M — <b>2/100</b> FAIL (best of 3 runs: run 1) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-1/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/groot-19b-a3b/run-1/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/groot-19b-a3b/run-1/game">Code</a></summary>
 
-| Run | Play | Score | Notes | Code | Run time | Context window | tok/s |
-|---|---|---|---|---|---|---|---|
-| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-1/game/) | **2/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/groot-19b-a3b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/groot-19b-a3b/run-1/game) | 0 h 04 | 131K (KV q8_0) | 147.3 |
-| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-2/game/) | **0/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/groot-19b-a3b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/groot-19b-a3b/run-2/game) | 0 h 03 | 131K (KV q8_0) | 159.1 |
-| 3 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-3/game/) | **2/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/groot-19b-a3b/run-3/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/groot-19b-a3b/run-3/game) | 0 h 12 | 131K (KV q8_0) | 68.6 |
+| Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-1/game/) | **2/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/groot-19b-a3b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/groot-19b-a3b/run-1/game) | i1-Q4_K_M | 0 h 04 | 131K (KV q8_0) | 147.3 |
+| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-2/game/) | **0/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/groot-19b-a3b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/groot-19b-a3b/run-2/game) | i1-Q4_K_M | 0 h 03 | 131K (KV q8_0) | 159.1 |
+| 3 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-3/game/) | **2/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/groot-19b-a3b/run-3/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/groot-19b-a3b/run-3/game) | i1-Q6_K | 0 h 12 | 131K (KV q8_0) | 68.6 |
 
 </details>
