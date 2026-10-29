@@ -1,0 +1,14 @@
+{
+  "benchmark": "minecraft",
+  "model": "Groot 19B-A3B",
+  "model_slug": "groot-19b-a3b",
+  "quant": "i1-Q4_K_M",
+  "run": 1,
+  "agent": "opencode 2.1.2",
+  "score": 2,
+  "verdict": "FAIL",
+  "duration_min": 4,
+  "context": 131072,
+  "kv_cache": "q8_0",
+  "tok_s": 147.3
+}

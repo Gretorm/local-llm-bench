@@ -52,3 +52,13 @@ Models ranked by their best run; click a model to see all its runs.
 | 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/game/) | **3/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/game) | 0 h 08 | 131K (KV q8_0) | 42 |
 
 </details>
+
+<details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/groot-19b-a3b.md">Groot 19B-A3B</a></b> i1-Q4_K_M — <b>2/100</b> FAIL (best of 3 runs: run 1) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-1/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/groot-19b-a3b/run-1/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/groot-19b-a3b/run-1/game">Code</a></summary>
+
+| Run | Play | Score | Notes | Code | Run time | Context window | tok/s |
+|---|---|---|---|---|---|---|---|
+| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-1/game/) | **2/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/groot-19b-a3b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/groot-19b-a3b/run-1/game) | 0 h 04 | 131K (KV q8_0) | 147.3 |
+| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-2/game/) | **0/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/groot-19b-a3b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/groot-19b-a3b/run-2/game) | 0 h 03 | 131K (KV q8_0) | 159.1 |
+| 3 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-3/game/) | **2/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/groot-19b-a3b/run-3/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/groot-19b-a3b/run-3/game) | 0 h 12 | 131K (KV q8_0) | 68.6 |
+
+</details>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Minecraft Clone</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+    #canvas-container {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #ui {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      color: #fff;
+      font-family: monospace;
+      font-size: 14px;
+      background: rgba(0,0,0,0.4);
+      padding: 8px;
+    }
+    #ui a { color: #ffa; }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="ui">
+    <div>Minecraft Clone - Exploration Mode</div>
+    <div>Move: W/S (forward/back), A/D (left/right)</div>
+    <div>Rotate: Arrow Left/Right | Mouse: drag to look</div>
+    <div>Day/night cycle active.</div>
+    <div id="errors"></div>
+  </div>
+
+  <script>
+    window.addEventListener('error', function(e){
+      const el=document.getElementById('errors');
+      if(el) el.textContent='ERROR: '+e.message;
+    });
+  </script>
+
+  <script src="js/three.min.js"></script>
+  <script type="module">
+    import { MinecraftGame } from './js/game.js';
+    const game = new MinecraftGame(document.getElementById('canvas-container'));
+  </script>
+</body>
+</html>
