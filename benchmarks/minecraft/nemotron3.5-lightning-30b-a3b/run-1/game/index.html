@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MinimalCraft - A Minecraft Clone</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      overflow: hidden;
+      background: #87ceeb;
+      font-family: Arial, sans-serif;
+    }
+    #ui {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: #2c3e50;
+      background: rgba(255,255,255,0.9);
+      padding: 15px 20px;
+      border-radius: 8px;
+      backdrop-filter: blur(5px);
+      min-width: 200px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    #ui h1 { font-size: 18px; font-weight: 600; margin-bottom: 10px; letter-spacing: 1px; }
+    #ui p { font-size: 13px; opacity: 0.8; line-height: 1.5; }
+    #crosshair {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px; height: 40px;
+      pointer-events: none;
+    }
+    #crosshair line { stroke: #2c3e50; stroke-width: 3; stroke-linecap: round; }
+    #crosshair line.h { stroke-opacity: 0.8; }
+    #crosshair line.v { stroke-opacity: 0.8; }
+    #inventory {
+      position: absolute;
+      bottom: 20px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; gap: 4px;
+      background: rgba(0,0,0,0.6);
+      padding: 4px; border-radius: 8px;
+      backdrop-filter: blur(5px);
+    }
+    .slot {
+      width: 80px; height: 80px;
+      background: #34495e; border: 2px solid #5d6d7e;
+      border-radius: 4px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      font-family: Arial; font-size: 11px; color: #ecf0f1;
+      cursor: pointer; transition: border-color 0.15s;
+    }
+    .slot:hover { border-color: #3498db; }
+    .slot.selected { border-color: #f1c40f; box-shadow: 0 0 15px rgba(241,196,15,0.5); }
+    .slot .count {
+      position: absolute; bottom: 2px; right: 2px;
+      background: #e74c3c; color: white; font-size: 9px;
+      width: 18px; height: 18px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: bold;
+    }
+    .slot.empty { background: #5d6d7e; color: #7f8c8d; }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <h1>MinimalCraft</h1>
+    <p>WASD - Move | Space - Jump | 1-9 - Select | Left Click - Break | Right Click - Place</p>
+  </div>
+  <div id="crosshair">
+    <line class="h" x1="0" y1="-20" x2="0" y2="20"></line>
+    <line class="v" x1="-20" y1="0" x2="20" y2="0"></line>
+  </div>
+  <div id="inventory"></div>
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js';
+
+    // ===== Constants =====
+    const CHUNK_SIZE = 16;
+    const WORLD_RADIUS = 2;
+
+    // ===== Blocks =====
+    const BLOCKS = {
+      AIR: { id: 0, name: 'Air', opaque: false, render: false },
+      GRASS: { id: 1, name: 'Grass', opaque: true, topCol: 0x2c7a2b, sideCol: 0x1e5a1e, bottomCol: 0x1a1a1a },
+      DIRT:  { id: 2, name: 'Dirt',  opaque: true, col: 0x8b5a2b },
+      STONE: { id: 3, name: 'Stone', opaque: true, col: 0x999999 },
+      WOOD:  { id: 4, name: 'Wood',  opaque: true, col: 0x6b4226 },
+      LEAVES:{ id: 5, name: 'Leaves',opaque: false, transparent: true, col: 0x66aa66 },
+    };
+
+    // ===== Game State =====
+    let world = {};
+    let camera, scene, renderer;
+    let raycaster, mouse;
+    let moveForward = false, moveBackward = false, moveLeft = false, moveRight = false;
+    let canJump = false;
+    let velocity = new THREE.Vector3();
+    let accel = new THREE.Vector3();
+    const playerSpeed = 0.28;
+    const playerAccel = 0.06;
+    const friction = 0.1;
+    const jumpSpeed = 0.42;
+    const gravity = -0.08;
+    let selectedSlot = 0;
+    const HOTBAR_SLOTS = 9;
+
+    // ===== Init =====
+    function init() {
+      // Scene
+      scene = new THREE.Scene();
+
+      // Camera
+      camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 500);
+      camera.position.set(2, 2, 8);
+
+      // Raycaster
+      raycaster = new THREE.Raycaster();
+      mouse = new THREE.Vector2({ x: 0, y: 0 });
+
+      // Renderer
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(window.devicePixelRatio);
+      document.body.appendChild(renderer.domElement);
+
+      // Generate world
+      generateWorld();
+
+      // Set player position
+      let playerY = 2;
+
+      // Event listeners
+      setupEventListeners();
+
+      // Inventory
+      for (let i = 0; i < HOTBAR_SLOTS; i++) {
+        inventory[i] = BLOCKS.DIRT.id;
+      }
+
+      // Start loop
+      animate();
+    }
+
+    // ===== World Generation =====
+    function generateWorld() {
+      const size = WORLD_RADIUS * 2 + 1;
+
+      for (let cx = -WORLD_RADIUS; cx <= WORLD_RADIUS; cx++) {
+        world[cx] = {};
+        for (let cz = -WORLD_RADIUS; cz <= WORLD_RADIUS; cz++) {
+          world[cx][cz] = [];
+
+          const height = Math.floor(8 + 2 * Math.sin(cx * 0.3) * Math.cos(cz * 0.3) + 2 * Math.random());
+
+          for (let cxLocal = 0; cxLocal < CHUNK_SIZE; cxLocal++) {
+            for (let czLocal = 0; czLocal < CHUNK_SIZE; czLocal++) {
+              const x = cx * CHUNK_SIZE + cxLocal;
+              const z = cz * CHUNK_SIZE + czLocal;
+
+              for (let y = 0; y <= height; y++) {
+                let type = BLOCKS.AIR.id;
+                if (y === height) type = BLOCKS.GRASS.id;
+                else if (y === height - 1) type = BLOCKS.DIRT.id;
+                else if (y <= 2) type = BLOCKS.STONE.id;
+
+                if (type !== BLOCKS.AIR.id) {
+                  world[cx][cz][cxLocal] = world[cx][cz][cxLocal] || {};
+                  world[cx][cz][cxLocal][y] = world[cx][cz][cxLocal][y] || {};
+                  world[cx][cz][cxLocal][y][czLocal] = type;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // Safe spawn area
+      world[0][0] = cleanChunkForSpawn(world[0][0], CHUNK_SIZE);
+    }
+
+    function cleanChunkForSpawn(chunk, size) {
+      const cy = Math.floor(size / 2);
+      for (let x = 0; x < size; x++) {
+        for (let z = 0; z < size; z++) {
+          if (x === 0 || x === size - 1 || z === 0 || z === size - 1) {
+            chunk[x] = chunk[x] || {};
+            chunk[x][z] = chunk[x][z] || {};
+            chunk[x][z][cy] = BLOCKS.GRASS.id;
+            chunk[x][z][cy-1] = BLOCKS.DIRT.id;
+          }
+        }
+      }
+      return chunk;
+    }
+
+    // ===== Event Listeners =====
+    function setupEventListeners() {
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Escape') { /* toggle cursor */ }
+        switch(e.code) {
+          case 'KeyW': moveForward = true; break;
+          case 'KeyS': moveBackward = true; break;
+          case 'KeyA': moveLeft = true; break;
+          case 'KeyD': moveRight = true; break;
+          case 'Space':
+            if (canJump) velocity.y = jumpSpeed;
+            break;
+          case 'Digit1': selectedSlot = 0; break;
+          case 'Digit2': selectedSlot = 1; break;
+          case 'Digit3': selectedSlot = 2; break;
+          case 'Digit4': selectedSlot = 3; break;
+          case 'Digit5': selectedSlot = 4; break;
+          case 'Digit6': selectedSlot = 5; break;
+          case 'Digit7': selectedSlot = 6; break;
+          case 'Digit8': selectedSlot = 7; break;
+          case 'Digit9': selectedSlot = 8; break;
+        }
+      });
+
+      document.addEventListener('keyup', (e) => {
+        switch(e.code) {
+          case 'KeyW': moveForward = false; break;
+          case 'KeyS': moveBackward = false; break;
+          case 'KeyA': moveLeft = false; break;
+          case 'KeyD': moveRight = false; break;
+        }
+      });
+
+      document.addEventListener('mousedown', (e) => {
+        if (e.button === 0) breakBlock();
+        if (e.button === 2) placeBlock();
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    }
+
+    // ===== Block Picking =====
+    function getTargetBlock() {
+      const dir = new THREE.Vector3(
+        -(mouse.x - 0.5) * 2,
+        (mouse.y - 0.5) * 2,
+        -1
+      ).normalize();
+
+      raycaster.set(camera.position, dir);
+      const intersects = raycaster.intersectObjects(scene.children, true);
+
+      if (intersects.length === 0) return null;
+
+      const intersect = intersects[0];
+      const point = intersect.point.clone().add(intersect.face.normal);
+
+      const blockX = Math.floor(point.x);
+      const blockY = Math.floor(point.y);
+      const blockZ = Math.floor(point.z);
+
+      const cx = Math.floor(blockX / CHUNK_SIZE);
+      const cz = Math.floor(blockZ / CHUNK_SIZE);
+      const localX = ((blockX % CHUNK_SIZE) + CHUNK_SIZE) % CHUNK_SIZE;
+      const localZ = ((blockZ % CHUNK_SIZE) + CHUNK_SIZE) % CHUNK_SIZE;
+      const localY = blockY;
+
+      return { blockX, blockY, blockZ, cx, cz, localX, localY, localZ, normal: intersect.face.normal };
+    }
+
+    // ===== Block Actions =====
+    function breakBlock() {
+      const target = getTargetBlock();
+      if (!target) return;
+
+      const { cx, cz, localX, localY, localZ } = target;
+      if (cx === undefined || cz === undefined) return;
+      if (!world[cx] || !world[cx][cz]) return;
+      if (!world[cx][cz][localX] || !world[cx][cz][localX][localY] || !world[cx][cz][localX][localY][localZ]) return;
+
+      const blockType = world[cx][cz][localX][localY][localZ];
+
+      // Break effect
+      createBreakEffect(localX + 0.5, localY + 0.5, localZ + 0.5, blockType);
+
+      // Remove block
+      world[cx][cz][localX][localY][localZ] = undefined;
+
+      // Drop item
+      dropItem(localX, localY, localZ, blockType);
+    }
+
+    function placeBlock() {
+      const target = getTargetBlock();
+      if (!target) return;
+
+      const { cx, cz, localX, localY, localZ } = target;
+      if (cx === undefined || cz === undefined) return;
+      if (!world[cx] || !world[cx][cz]) return;
+
+      // Check if spot is empty
+      if (world[cx][cz][localX] && world[cx][cz][localX][localY] && world[cx][cz][localX][localY][localZ]) return;
+
+      // Place block
+      world[cx][cz][localX] = world[cx][cz][localX] || {};
+      world[cx][cz][localX][localY] = world[cx][cz][localX][localY] || {};
+      world[cx][cz][localX][localY][localZ] = inventory[selectedSlot];
+
+      // Place effect
+      createPlaceEffect(localX, localY, localZ, target.normal);
+
+      // Consume item
+      inventory[selectedSlot]--;
+      if (inventory[selectedSlot] <= 0) {
+        let found = false;
+        for (let i = selectedSlot + 1; i < HOTBAR_SLOTS; i++) { if (inventory[i] > 0) { selectedSlot = i; found = true; break; } }
+        if (!found) for (let i = 0; i < selectedSlot; i++) { if (inventory[i] > 0) { selectedSlot = i; found = true; break; } }
+        if (!found) selectedSlot = 0;
+      }
+    }
+
+    function createBreakEffect(x, y, z, blockType) {
+      const colors = [0x2c7a2b, 0x8b5a2b, 0x999999, 0x6b4226];
+      const color = colors[blockType - 1] || 0xff0000;
+
+      for (let i = 0; i < 12; i++) {
+        const geo = new THREE.BoxGeometry(0.35, 0.35, 0.35);
+        const mat = new THREE.MeshBasicMaterial({ color });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(x, y, z);
+
+        const vel = new THREE.Vector3(
+          (Math.random() - 0.5) * 0.4,
+          (Math.random() - 0.5) * 0.4 + 0.1,
+          (Math.random() - 0.5) * 0.4
+        );
+        mesh.userData.velocity = vel;
+        mesh.userData.life = 0.6;
+        mesh.userData.type = 'break';
+        scene.add(mesh);
+      }
+    }
+
+    function createPlaceEffect(localX, localY, localZ, normal) {
+      const color = 0xffd700;
+      for (let i = 0; i < 8; i++) {
+        const geo = new THREE.BoxGeometry(0.3, 0.3, 0.3);
+        const mat = new THREE.MeshBasicMaterial({ color });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(localX + 0.5, localY + 0.5, localZ + 0.5);
+
+        const vel = normal.clone().multiplyScalar(0.2);
+        vel.add(new THREE.Vector3(
+          (Math.random() - 0.5) * 0.2,
+          (Math.random() - 0.5) * 0.2,
+          (Math.random() - 0.5) * 0.2
+        ));
+        mesh.userData.velocity = vel;
+        mesh.userData.life = 0.4;
+        mesh.userData.type = 'place';
+        scene.add(mesh);
+      }
+    }
+
+    function dropItem(x, y, z, blockType) {
+      const itemNames = ['', 'Dirt', 'Grass', 'Stone', 'Wood', 'Leaves'];
+      const colorMap = [null, 0x8b5a2b, 0x2c7a2b, 0x999999, 0x6b4226, 0x66aa66];
+
+      const sphereGeo = new THREE.SphereGeometry(0.18, 12, 12);
+      const color = colorMap[blockType] || 0xffffff;
+      const sphereMat = new THREE.MeshStandardMaterial({ color });
+      const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+      sphere.position.set(x, y + 0.5, z);
+
+      const vel = new THREE.Vector3(
+        (Math.random() - 0.5) * 0.3,
+        0.25 + Math.random() * 0.2,
+        (Math.random() - 0.5) * 0.3
+      );
+      sphere.userData.velocity = vel;
+      sphere.userData.gravity = 0.05;
+      sphere.userData.life = 0.8;
+      sphere.userData.type = 'item';
+      sphere.userData.name = itemNames[blockType] || 'Item';
+      scene.add(sphere);
+    }
+
+    // ===== Update UI =====
+    function updateInventoryUI() {
+      const inventoryDiv = document.getElementById('inventory');
+      inventoryDiv.innerHTML = '';
+
+      const itemNames = ['', 'Dirt', 'Grass', 'Stone', 'Wood', 'Leaves'];
+
+      for (let i = 0; i < HOTBAR_SLOTS; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'slot' + (selectedSlot === i ? ' selected' : '');
+        slot.textContent = itemNames[inventory[i]] || `Slot ${i + 1}`;
+
+        const count = inventory[i] || 0;
+        if (count > 0) {
+          const countSpan = document.createElement('span');
+          countSpan.className = 'count';
+          countSpan.textContent = count;
+          slot.appendChild(countSpan);
+        } else {
+          slot.classList.add('empty');
+          slot.textContent = 'Empty';
+        }
+
+        slot.addEventListener('click', () => { selectedSlot = i; updateInventoryUI(); });
+        inventoryDiv.appendChild(slot);
+      }
+    }
+
+    // ===== Animation Loop =====
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const delta = Math.min(0.1, 1 / 60);
+
+      // Movement input
+      const moveDir = new THREE.Vector3();
+      if (moveForward) moveDir.z -= 1;
+      if (moveBackward) moveDir.z += 1;
+      if (moveLeft) moveDir.x -= 1;
+      if (moveRight) moveDir.x += 1;
+
+      // Acceleration
+      if (moveDir.lengthSq() > 0) {
+        moveDir.normalize();
+        accel.addScaledVector(moveDir, playerAccel);
+        const maxSPD = playerSpeed * (moveForward || moveBackward || moveLeft || moveRight ? 1.2 : 1);
+        if (accel.length() > maxSPD) { accel.normalize().multiplyScalar(maxSPD); }
+      } else {
+        accel.multiplyScalar(1 - friction);
+        velocity.multiplyScalar(1 - friction * 0.5);
+      }
+
+      velocity.add(accel);
+      velocity.y += gravity;
+
+      // Collide X
+      const newX = camera.position.x + velocity.x * delta;
+      const newZ = camera.position.z + velocity.z * delta;
+      checkCollisionX(newX, camera.position.y, newZ);
+
+      // Collide Y
+      const newY = camera.position.y + velocity.y * delta;
+      checkCollisionY(camera.position.x, newY, camera.position.z);
+
+      // Clamp position
+      camera.position.x = THREE.MathUtils.clamp(camera.position.x, -100, 100);
+      camera.position.z = THREE.MathUtils.clamp(camera.position.z, -100, 100);
+
+      // Update falling items
+      scene.children.forEach(child => {
+        if (child.userData && child.userData.type === 'item') {
+          child.position.add(child.userData.velocity);
+          child.position.y -= child.userData.gravity * delta;
+          child.userData.life -= delta;
+          if (child.userData.life <= 0) scene.remove(child);
+        }
+        if (child.userData && (child.userData.type === 'break' || child.userData.type === 'place')) {
+          child.position.add(child.userData.velocity);
+          child.userData.life -= delta;
+          if (child.userData.life <= 0) scene.remove(child);
+        }
+      });
+
+      renderer.render(scene, camera);
+    }
+
+    // ===== Collision Detection =====
+    function checkCollisionX(newX, newY, newZ) {
+      const radius = 0.2;
+      const points = [
+        { x: newX - radius, y: newY, z: newZ - radius },
+        { x: newX + radius, y: newY, z: newZ - radius },
+        { x: newX - radius, y: newY + 1.6, z: newZ - radius },
+        { x: newX + radius, y: newY + 1.6, z: newZ - radius },
+        { x: newX - radius, y: newY, z: newZ + radius },
+        { x: newX + radius, y: newY, z: newZ + radius },
+        { x: newX - radius, y: newY + 1.6, z: newZ + radius },
+        { x: newX + radius, y: newY + 1.6, z: newZ + radius },
+      ];
+
+      let finalX = newX;
+      for (const pt of points) {
+        if (isBlockAt(pt.x, pt.y, pt.z)) {
+          const deltaX = newX - pt.x;
+          if (Math.abs(deltaX) > 0.5) {
+            finalX = pt.x + (deltaX > 0 ? radius + 0.01 : -radius - 0.01);
+          }
+        }
+      }
+      camera.position.x = finalX;
+    }
+
+    function checkCollisionY(newX, newY, newZ) {
+      const radius = 0.2;
+      const points = [
+        { x: newX - radius, y: newY, z: newZ - radius },
+        { x: newX + radius, y: newY, z: newZ - radius },
+        { x: newX - radius, y: newY + 1.6, z: newZ - radius },
+        { x: newX + radius, y: newY + 1.6, z: newZ - radius },
+        { x: newX - radius, y: newY, z: newZ + radius },
+        { x: newX + radius, y: newY, z: newZ + radius },
+        { x: newX - radius, y: newY + 1.6, z: newZ + radius },
+        { x: newX + radius, y: newY + 1.6, z: newZ + radius },
+      ];
+
+      let canLand = false;
+      for (const pt of points) {
+        if (isBlockAt(pt.x, pt.y, pt.z)) {
+          if (velocity.y < 0 && pt.y >= newY) { canLand = true; velocity.y = 0; }
+          if (velocity.y > 0 && pt.y <= newY) { velocity.y = 0; }
+        }
+      }
+
+      if (canLand && velocity.y <= 0) canJump = true;
+      camera.position.y = newY;
+    }
+
+    function isBlockAt(x, y, z) {
+      const cx = Math.floor(x / CHUNK_SIZE);
+      const cz = Math.floor(z / CHUNK_SIZE);
+      if (cx < -WORLD_RADIUS || cx > WORLD_RADIUS || cz < -WORLD_RADIUS || cz > WORLD_RADIUS) return false;
+      if (y < 0 || y >= CHUNK_SIZE) return false;
+
+      const localX = ((x % CHUNK_SIZE) + CHUNK_SIZE) % CHUNK_SIZE;
+      const localZ = ((z % CHUNK_SIZE) + CHUNK_SIZE) % CHUNK_SIZE;
+
+      const chunk = world[cx] && world[cx][cz];
+      if (!chunk || !chunk[localX] || !chunk[localX][y] || !chunk[localX][y][localZ]) return false;
+
+      return chunk[localX][y][localZ];
+    }
+
+    // ===== Start =====
+    init();
+  </script>
+</body>
+</html>

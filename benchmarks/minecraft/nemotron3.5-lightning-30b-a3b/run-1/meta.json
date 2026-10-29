@@ -1,0 +1,14 @@
+{
+  "benchmark": "minecraft",
+  "model": "Nemotron 3.5 Lightning 30B-A3B",
+  "model_slug": "nemotron3.5-lightning-30b-a3b",
+  "quant": "Q5_K_S",
+  "run": 1,
+  "agent": "opencode 2.1.2",
+  "score": 0,
+  "verdict": "FAIL",
+  "duration_min": 20,
+  "context": 131072,
+  "kv_cache": "q8_0",
+  "tok_s": 53.0
+}

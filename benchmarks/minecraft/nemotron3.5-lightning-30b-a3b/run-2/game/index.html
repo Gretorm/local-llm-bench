@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Clone</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { overflow: hidden; background: #0a0a0a; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        #ui { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 100; }
+        .ui-panel { background: rgba(0,0,0,0.7); padding: 12px 16px; border-radius: 8px; backdrop-filter: blur(5px); color: #e0e0e0; }
+        .ui-panel h1 { font-size: 14px; font-weight: 600; margin-bottom: 8px; letter-spacing: 1px; text-transform: uppercase; }
+        .ui-panel p { font-size: 12px; opacity: 0.7; line-height: 1.5; }
+        .hotbar { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; }
+        .hotbar-slot { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border: 2px solid transparent; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 18px; cursor: pointer; transition: all 0.15s; }
+        .hotbar-slot.selected { border-color: #ffd700; background: rgba(255,215,0,0.3); color: #ffd700; transform: scale(1.1); }
+        .hotbar-slot:hover { background: rgba(255,255,255,0.2); }
+        .controls-info { position: absolute; bottom: 10px; right: 10px; font-size: 12px; opacity: 0.6; }
+        .controls-info span { margin-left: 12px; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <div class="ui-panel">
+            <h1>Minecraft Clone</h1>
+            <p>WASD - Move | Mouse - Look | Space - Jump | Shift - Sprint | 1-3 - Select Block</p>
+        </div>
+        <div class="hotbar">
+            <div class="hotbar-slot selected" data-slot="0">🟫</div>
+            <div class="hotbar-slot" data-slot="1">🟫</div>
+            <div class="hotbar-slot" data-slot="2">🟫</div>
+        </div>
+        <div class="controls-info">
+            <span>Left Click: Break | Right Click: Place</span>
+        </div>
+    </div>
+    <script type="module">
+        import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+
+        // Scene setup
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x87ceeb);
+        scene.fog = new THREE.Fog(0x87ceeb, 20, 100);
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.y = 1.6;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        document.body.appendChild(renderer.domElement);
+
+        // Light
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        dirLight.position.set(50, 50, 50);
+        dirLight.castShadow = true;
+        scene.add(dirLight);
+
+        // World data
+        const WORLD_SIZE = 64;
+        const world = {};
+
+        // Block types
+        const BLOCKS = {
+            'air': { id: 0, transparent: true },
+            'grass': { id: 1, topColor: 0x76c76f, sideColor: 0x5c9456, bottomColor: 0x4a7c44 },
+            'dirt': { id: 2, color: 0x8b5a2b },
+            'stone': { id: 3, color: 0x999999 },
+            'wood': { id: 4, color: 0x8b4513 },
+            'leaf': { id: 5, transparent: true, topColor: 0x76ca76, sideColor: 0x66aaff },
+        };
+
+        // Generate world
+        function generateWorld() {
+            for (let x = 0; x < WORLD_SIZE; x++) {
+                for (let z = 0; z < WORLD_SIZE; z++) {
+                    const n = Math.sin(x * 0.2) * 0.5 + Math.cos(z * 0.15) * 0.3 + Math.sin((x+z) * 0.1) * 0.2;
+                    const height = Math.floor(3 + n * 4);
+                    
+                    for (let y = 0; y < height; y++) {
+                        let blockType;
+                        if (y === height - 1) blockType = 'grass';
+                        else if (y === height - 2) blockType = 'dirt';
+                        else blockType = 'stone';
+                        setBlock(x, y, z, blockType);
+                    }
+                    
+                    if (Math.random() > 0.7 && height > 5) {
+                        const treeX = x + 8;
+                        const treeZ = z + 8;
+                        if (treeX < WORLD_SIZE - 8 && treeZ < WORLD_SIZE - 8) {
+                            growTree(treeX, treeZ);
+                        }
+                    }
+                }
+            }
+        }
+
+        function setBlock(x, y, z, type) {
+            if (world[x] === undefined) world[x] = {};
+            if (world[x][y] === undefined) world[x][y] = {};
+            world[x][y][z] = type;
+        }
+
+        function getBlock(x, y, z) {
+            if (world[x] === undefined || world[x][y] === undefined || world[x][y][z] === undefined) {
+                return 'air';
+            }
+            return world[x][y][z];
+        }
+
+        function growTree(x, z) {
+            for (let y = 0; y < 5; y++) {
+                setBlock(x, y, z, 'wood');
+            }
+            for (let dy = 2; dy >= -1; dy--) {
+                const radius = dy === 2 ? 1 : 2;
+                for (let dx = -radius; dx <= radius; dx++) {
+                    for (let dz = -radius; dz <= radius; dz++) {
+                        if (Math.abs(dx) !== radius && Math.abs(dz) !== radius && Math.random() > 0.5) continue;
+                        setBlock(x + dx, 5 + dy, z + dz, 'leaf');
+                    }
+                }
+            }
+        }
+
+        // Block geometry factory - creates a single shared geometry
+        const blockGeometry = new THREE.BoxGeometry(1, 1, 1);
+
+        function createBlockMesh(x, y, z, blockType) {
+            const data = BLOCKS[blockType];
+            if (!data) return null;
+
+            let material;
+            if (data.transparent) {
+                material = new THREE.MeshBasicMaterial({
+                    transparent: true,
+                    opacity: 0.85,
+                    side: THREE.DoubleSide,
+                });
+                if (data.topColor !== undefined) {
+                    material.color = new THREE.Color(data.topColor);
+                }
+            } else {
+                material = new THREE.MeshStandardMaterial({ color: data.color || 0xffffff });
+            }
+
+            const mesh = new THREE.Mesh(blockGeometry, material);
+            mesh.position.set(x + 0.5, y + 0.5, z + 0.5);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            mesh.userData = { type: blockType, x, y, z };
+            return mesh;
+        }
+
+        // World meshes tracker
+        const worldMeshes = new Map();
+
+        // Rebuild world meshes
+        function rebuildWorld() {
+            // Dispose and remove old meshes
+            worldMeshes.forEach((mesh) => {
+                mesh.geometry.dispose();
+                if (mesh.material instanceof THREE.Material) {
+                    mesh.material.dispose();
+                }
+                scene.remove(mesh);
+            });
+            worldMeshes.clear();
+
+            // Rebuild from world data
+            for (let x = 0; x < WORLD_SIZE; x++) {
+                for (let z = 0; z < WORLD_SIZE; z++) {
+                    for (let y = 0; y < WORLD_SIZE; y++) {
+                        const type = getBlock(x, y, z);
+                        if (type === 'air') continue;
+                        
+                        const mesh = createBlockMesh(x, y, z, type);
+                        if (mesh) {
+                            scene.add(mesh);
+                            worldMeshes.set(`${x}-${y}-${z}`, mesh);
+                        }
+                    }
+                }
+            }
+        }
+
+        generateWorld();
+        rebuildWorld();
+
+        // Player state
+        const player = {
+            x: Math.floor(WORLD_SIZE / 2) + 0.5,
+            y: 4.0 + 0.5,
+            z: Math.floor(WORLD_SIZE / 2) + 0.5,
+            yaw: 0,
+            pitch: 0,
+            velocity: new THREE.Vector3(0, 0, 0),
+            onGround: false,
+            speed: 0.15,
+        };
+
+        // Mouse state
+        const mouse = { x: 0, y: 0 };
+        let mouseMoved = false;
+
+        // Input state
+        const keys = { w: false, a: false, s: false, d: false, space: false, shift: false };
+        let isLeftClicking = false;
+        let isRightClicking = false;
+        let clickCooldown = 0;
+
+        // Mouse move handler
+        document.addEventListener('mousemove', (e) => {
+            mouse.x = e.movementX * 0.002;
+            mouse.y = e.movementY * 0.002;
+            mouseMoved = true;
+        });
+
+        // Keyboard handlers
+        document.addEventListener('keydown', (e) => {
+            switch(e.code) {
+                case 'KeyW': keys.w = true; break;
+                case 'KeyA': keys.a = true; break;
+                case 'KeyS': keys.s = true; break;
+                case 'KeyD': keys.d = true; break;
+                case 'Space': 
+                    e.preventDefault();
+                    keys.space = true; 
+                    break;
+                case 'ShiftLeft': keys.shift = true; break;
+            }
+        });
+
+        document.addEventListener('keyup', (e) => {
+            switch(e.code) {
+                case 'KeyW': keys.w = false; break;
+                case 'KeyA': keys.a = false; break;
+                case 'KeyS': keys.s = false; break;
+                case 'KeyD': keys.d = false; break;
+                case 'Space': keys.space = false; break;
+                case 'ShiftLeft': keys.shift = false; break;
+            }
+        });
+
+        // Hotbar selection
+        let selectedSlot = 0;
+        const blockTypes = ['grass', 'dirt', 'stone'];
+
+        document.querySelectorAll('.hotbar-slot').forEach((slot, i) => {
+            slot.addEventListener('click', () => {
+                selectedSlot = i;
+                updateHotbarSelection();
+            });
+        });
+
+        function updateHotbarSelection() {
+            document.querySelectorAll('.hotbar-slot').forEach((slot, i) => {
+                if (i === selectedSlot) {
+                    slot.classList.add('selected');
+                } else {
+                    slot.classList.remove('selected');
+                }
+            });
+        }
+
+        // Raycasting helpers
+        const raycaster = new THREE.Raycaster();
+        const raycasterTarget = new THREE.Vector3();
+
+        function getBlockUnderCursor() {
+            const vec = new THREE.Vector3(
+                (mouse.x / window.innerWidth) * 2 - 1,
+                -(mouse.y / window.innerHeight) * 2 + 1,
+                0.5
+            );
+            raycaster.setFromCamera(vec, camera);
+            
+            const intersect = raycaster.intersectObjects(Array.from(worldMeshes.values()), true);
+            if (intersect.length > 0) {
+                const mesh = intersect[0].object;
+                const pos = mesh.userData;
+                return { type: mesh.userData.type, x: pos.x, y: pos.y, z: pos.z };
+            }
+            return null;
+        }
+
+        function getPlacementTarget() {
+            const vec = new THREE.Vector3(
+                (mouse.x / window.innerWidth) * 2 - 1,
+                -(mouse.y / window.innerHeight) * 2 + 1,
+                0.5
+            );
+            raycaster.setFromCamera(vec, camera);
+            
+            const intersect = raycaster.intersectObjects(Array.from(worldMeshes.values()), true);
+            if (intersect.length > 0) {
+                const mesh = intersect[0].object;
+                const pos = mesh.userData;
+                // Get the face normal to determine placement position
+                const face = intersect[0].face;
+                const normal = new THREE.Vector3(
+                    face.normal.x,
+                    face.normal.y,
+                    face.normal.z
+                );
+                let px = Math.floor(pos.x);
+                let py = Math.floor(pos.y);
+                let pz = Math.floor(pos.z);
+                
+                // Adjust based on normal
+                if (Math.abs(face.normal.x) > 0.5) px += Math.sign(face.normal.x);
+                if (Math.abs(face.normal.y) > 0.5) py += Math.sign(face.normal.y);
+                if (Math.abs(face.normal.z) > 0.5) pz += Math.sign(face.normal.z);
+                
+                return { x: px, y: py, z: pz, type: getBlock(px, py, pz) };
+            }
+            return null;
+        }
+
+        // Animation loop
+        const clock = new THREE.Clock();
+        const renderTarget = new THREE.Vector2();
+
+        function animate() {
+            const delta = Math.min(clock.getDelta(), 0.1); // cap delta
+            const moveSpeed = keys.shift ? player.speed * 2 : player.speed;
+            
+            // === MOVEMENT ===
+            const direction = new THREE.Vector3();
+            if (keys.w) direction.z -= 1;
+            if (keys.s) direction.z += 1;
+            if (keys.a) direction.x -= 1;
+            if (keys.d) direction.x += 1;
+            
+            if (direction.lengthSq() > 0) {
+                const angle = player.yaw;
+                const cos = Math.cos(angle);
+                const sin = Math.sin(angle);
+                
+                const forward = new THREE.Vector3(
+                    direction.x * cos - direction.z * sin,
+                    0,
+                    direction.x * sin + direction.z * cos
+                ).normalize();
+                
+                player.velocity.x = forward.x * moveSpeed;
+                player.velocity.z = forward.z * moveSpeed;
+            } else {
+                // Friction when no key pressed
+                player.velocity.x *= 0.85;
+                player.velocity.z *= 0.85;
+                if (Math.abs(player.velocity.x) < 0.01) player.velocity.x = 0;
+                if (Math.abs(player.velocity.z) < 0.01) player.velocity.z = 0;
+            }
+
+            // === JUMP ===
+            if (keys.space && player.onGround) {
+                player.velocity.y = 0.4;
+                player.onGround = false;
+            }
+
+            // === GRAVITY ===
+            player.velocity.y -= 0.008;
+            if (player.velocity.y < -0.2) player.velocity.y = -0.2;
+
+            // === POSITION UPDATE WITH COLLISION ===
+            // Try X movement
+            const proposedX = player.x + player.velocity.x;
+            const footX = Math.floor(proposedX);
+            const headX = Math.floor(proposedX + 1.0);
+            
+            const onGroundX = getBlock(footX, Math.floor(player.y), Math.floor(player.z)) !== 'air' ||
+                             getBlock(headX, Math.floor(player.y), Math.floor(player.z)) !== 'air';
+        
+            let canMoveX = true;
+            if (player.velocity.x > 0) {
+                canMoveX = getBlock(Math.floor(proposedX + 0.9), Math.floor(player.y) + 1, Math.floor(player.z)) === 'air';
+            } else if (player.velocity.x < 0) {
+                canMoveX = getBlock(Math.floor(proposedX + 0.1), Math.floor(player.y) + 1, Math.floor(player.z)) === 'air';
+            }
+            
+            if (canMoveX && !onGroundX) {
+                player.x = proposedX;
+            } else {
+                player.velocity.x = 0;
+            }
+
+            // Try Z movement
+            const proposedZ = player.z + player.velocity.z;
+            const footZ = Math.floor(proposedZ);
+            const headZ = Math.floor(proposedZ + 1.0);
+            
+            const onGroundZ = getBlock(Math.floor(player.x), Math.floor(player.y), footZ) !== 'air' ||
+                             getBlock(Math.floor(player.x), Math.floor(player.y), headZ) !== 'air';
+            
+            let canMoveZ = true;
+            if (player.velocity.z > 0) {
+                canMoveZ = getBlock(Math.floor(player.x), Math.floor(player.y) + 1, Math.floor(proposedZ + 0.9)) === 'air';
+            } else if (player.velocity.z < 0) {
+                canMoveZ = getBlock(Math.floor(player.x), Math.floor(player.y) + 1, Math.floor(proposedZ + 0.1)) === 'air';
+            }
+            
+            if (canMoveZ && !onGroundZ) {
+                player.z = proposedZ;
+            } else {
+                player.velocity.z = 0;
+            }
+
+            // === GROUND DETECTION ===
+            const footY = Math.floor(player.y);
+            const headY = Math.floor(player.y + 1.6);
+            
+            const belowLeft = getBlock(Math.floor(player.x - 0.1), footY, Math.floor(player.z));
+            const belowRight = getBlock(Math.floor(player.x + 0.1), footY, Math.floor(player.z));
+            const belowFront = getBlock(Math.floor(player.x), footY, Math.floor(player.z - 0.1));
+            const belowBack = getBlock(Math.floor(player.x), footY, Math.floor(player.z + 0.1));
+            
+            const isOnGround = (belowLeft !== 'air' || belowRight !== 'air' || 
+                               belowFront !== 'air' || belowBack !== 'air') &&
+                              player.velocity.y < 0;
+            
+            if (isOnGround) {
+                player.velocity.y = 0;
+                player.onGround = true;
+            } else {
+                player.onGround = false;
+            }
+
+            // === CAMERA UPDATE ===
+            camera.position.x = player.x;
+            camera.position.y = player.y;
+            camera.position.z = player.z;
+
+            // Camera rotation from mouse
+            player.yaw += mouse.x;
+            player.pitch = Math.max(-Math.PI/2 + 0.1, Math.min(Math.PI/2 - 0.1, player.pitch + mouse.y));
+            
+            // Apply camera orientation
+            camera.rotation.y = player.yaw;
+            camera.rotation.x = -player.pitch;
+            camera.rotation.order = 'YXZ';
+
+            // Reset mouse movement
+            mouse.x = 0;
+            mouse.y = 0;
+            mouseMoved = false;
+
+            // === BLOCK INTERACTION ===
+            if (clickCooldown > 0) {
+                clickCooldown -= delta;
+            }
+
+            if (isLeftClicking && clickCooldown <= 0) {
+                const target = getBlockUnderCursor();
+                if (target && target.type !== 'air') {
+                    const { x, y, z } = target;
+                    setBlock(x, y, z, 'air');
+                    rebuildWorld();
+                    clickCooldown = 0.1; // debounce
+                }
+            }
+
+            if (isRightClicking && clickCooldown <= 0) {
+                const target = getPlacementTarget();
+                if (target && target.type === 'air') {
+                    const { x, y, z } = target;
+                    const blockType = blockTypes[selectedSlot];
+                    if (blockType) {
+                        setBlock(x, y, z, blockType);
+                        rebuildWorld();
+                        clickCooldown = 0.15;
+                    }
+                }
+            }
+
+            // === RENDER ===
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Click handlers
+        document.addEventListener('mousedown', (e) => {
+            if (e.button === 0) isLeftClicking = true;
+            if (e.button === 2) isRightClicking = true;
+        });
+
+        document.addEventListener('mouseup', (e) => {
+            if (e.button === 0) {
+                isLeftClicking = false;
+                clickCooldown = Math.max(clickCooldown, 0.2);
+            }
+            if (e.button === 2) isRightClicking = false;
+        });
+
+        // Hotkey selection
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '1' && e.key <= '3') {
+                selectedSlot = parseInt(e.key) - 1;
+                updateHotbarSelection();
+            }
+        });
+
+        // Window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
