@@ -19,6 +19,14 @@ Models ranked by their best run; click a model to see all its runs.
 
 </details>
 
+<details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/flint-40b-a2.5b.md">Flint 40B-A2.5B</a></b> UD-Q4_K_XL — <b>28/100</b> FAIL (best of 1 run: run 1) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/flint-40b-a2.5b/run-1/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/flint-40b-a2.5b/run-1/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/flint-40b-a2.5b/run-1/game">Code</a></summary>
+
+| Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/flint-40b-a2.5b/run-1/game/) | **28/100** FAIL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/flint-40b-a2.5b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/flint-40b-a2.5b/run-1/game) | UD-Q4_K_XL | 1 h 04 | 131K (KV q8_0) | 38.6 |
+
+</details>
+
 <details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/underdog-saluki-27b.md">Underdog Saluki 27B</a></b> IQ2 mix — <b>20/100</b> FAIL (best of 2 runs: run 1) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/underdog-saluki-27b/run-1/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/underdog-saluki-27b/run-1/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/underdog-saluki-27b/run-1/game">Code</a></summary>
 
 | Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |

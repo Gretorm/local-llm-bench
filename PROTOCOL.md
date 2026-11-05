@@ -20,7 +20,7 @@ Identical for every model; each run's notes list any difference.
 | Inference | Official [llama.cpp](https://github.com/ggml-org/llama.cpp) build, `llama-server` bound to `127.0.0.1` |
 | Agent | [opencode](https://opencode.ai), connected through the OpenAI-compatible API |
 | Context | 131,072 tokens, KV cache `q8_0` |
-| Tools | Shell (PowerShell), file tools, web fetch, web search (DuckDuckGo MCP), browser ([Playwright MCP](https://github.com/microsoft/playwright-mcp), Edge, isolated profile; screenshots sent only to vision models) |
+| Tools | Shell (PowerShell), file tools, web fetch, web search (DuckDuckGo MCP), browser ([Playwright MCP](https://github.com/microsoft/playwright-mcp), Edge, isolated profile; screenshots sent only to vision models; for text-only models, a proxy in front of the server replaces any image the agent opens with a text note, from Flint 40B-A2.5B run 1 on) |
 | Permissions | Everything allowed inside the run folder, nothing outside it |
 | Account | From Gemma 4 26B-A4B run 1 on, the agent runs as a dedicated low-privilege Windows user that cannot read anything outside its run folder (same Node.js, Python and git versions as before) |
 
@@ -33,7 +33,8 @@ Run 1 of Underdog Saluki 27B predates part of this setup: 262,144-token context 
 1. Empty folder, the prompt below pasted unchanged.
 2. No human help. The only allowed actions:
    - answering "continue" if the agent stops to ask for permission;
-   - unblocking: if a tool call hangs for more than 5 minutes (typically a web server started in the foreground), the blocking process is killed. Each unblock counts as an **intervention**.
+   - unblocking: if a shell command hangs while the model server is idle, the processes it started are killed: after 60 seconds for a web server started in the foreground, 3 minutes for any other command, never before a timeout the agent set itself. Each unblock counts as an **intervention**. Until Flint 40B-A2.5B run 1 the limit was 5 minutes for any command (earlier runs are not re-scored).
+   - resuming with "continue" a session stopped by a harness failure (not the model's fault); this is not an intervention.
 3. The run ends when the agent stops on its own, after 3 interventions, or after 15 minutes of looping.
 4. The produced folder is published **untouched**: what you play is the model's raw output. Nobody fixes the code, with one exception: a trivial blocker (see Scoring) is fixed in the published copy, and the run notes give the original line.
 

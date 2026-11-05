@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MineClone</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    <div id="crosshair">
+      <div class="ch-dot ch-t"></div>
+      <div class="ch-dot ch-b"></div>
+      <div class="ch-dot ch-l"></div>
+      <div class="ch-dot ch-r"></div>
+    </div>
+    <div id="hotbar">
+      <div class="slot" data-index="0"></div>
+      <div class="slot" data-index="1"></div>
+      <div class="slot" data-index="2"></div>
+      <div class="slot" data-index="3"></div>
+      <div class="slot" data-index="4"></div>
+      <div class="slot" data-index="5"></div>
+      <div class="slot" data-index="6"></div>
+      <div class="slot" data-index="7"></div>
+      <div class="slot" data-index="8"></div>
+    </div>
+    <div id="overlay">
+      <div id="overlay-title">MINECLONE</div>
+      <div id="overlay-text">Procedural voxel world</div>
+      <div id="overlay-hint">Click to play</div>
+    </div>
+  </div>
+  <script src="vendor/three.min.js"></script>
+  <script src="js/blocks.js"></script>
+  <script src="js/noise.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

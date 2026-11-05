@@ -1,0 +1,14 @@
+{
+  "benchmark": "minecraft",
+  "model": "Flint 40B-A2.5B",
+  "model_slug": "flint-40b-a2.5b",
+  "quant": "UD-Q4_K_XL",
+  "run": 1,
+  "agent": "opencode 2.1.2",
+  "score": 28,
+  "verdict": "FAIL",
+  "duration_min": 64,
+  "context": 131072,
+  "kv_cache": "q8_0",
+  "tok_s": 38.6
+}
