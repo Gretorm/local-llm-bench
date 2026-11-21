@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>VoxelCraft — voxel sandbox</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%237a5a3d'/%3E%3Crect width='16' height='6' fill='%2367a83f'/%3E%3Crect x='13' y='0' width='3' height='16' fill='%235c9c36'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="hud">
+      <div id="crosshair">
+        <span class="ch ch-h"></span>
+        <span class="ch ch-v"></span>
+      </div>
+      <div id="hearts"></div>
+      <div id="hotbar"></div>
+      <div id="hint"></div>
+      <div id="fps-counter"></div>
+    </div>
+
+    <div id="vignette"></div>
+
+    <div id="death-overlay">
+      <div class="overlay-panel">
+        <h1 class="death-title">You died</h1>
+        <p class="overlay-sub">Your life force has been expended.</p>
+        <button id="respawn-btn" class="game-btn">Respawn</button>
+        <p class="overlay-foot">or press R</p>
+      </div>
+    </div>
+
+    <div id="start-overlay">
+      <div class="overlay-panel">
+        <div class="logo-block"></div>
+        <h1 class="game-title">VoxelCraft</h1>
+        <p class="tagline">A Minecraft-inspired voxel sandbox</p>
+        <p class="credit-note">Not affiliated with, endorsed by or licensed from Mojang or Microsoft. No original Minecraft assets are used — every texture, sound and terrain is generated in code.</p>
+        <div class="controls-grid">
+          <div><kbd>W A S D</kbd><span>Move</span></div>
+          <div><kbd>Mouse</kbd><span>Look</span></div>
+          <div><kbd>Space</kbd><span>Jump</span></div>
+          <div><kbd>Shift</kbd><span>Sprint</span></div>
+          <div><kbd>Left click</kbd><span>Place block</span></div>
+          <div><kbd>Right click</kbd><span>Break block</span></div>
+          <div><kbd>1–9 / wheel</kbd><span>Hotbar</span></div>
+          <div><kbd>F</kbd><span>Fullscreen</span></div>
+          <div><kbd>M</kbd><span>Mute</span></div>
+        </div>
+        <button id="play-btn" class="game-btn">Play</button>
+        <p class="overlay-foot">Click Play — in browsers with pointer-lock support, click the screen to lock the cursor; the game also runs without lock.</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

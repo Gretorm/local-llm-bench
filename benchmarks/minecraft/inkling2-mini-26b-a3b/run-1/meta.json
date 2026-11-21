@@ -1,0 +1,14 @@
+{
+  "benchmark": "minecraft",
+  "model": "Inkling 2 Mini 26B-A3B",
+  "model_slug": "inkling2-mini-26b-a3b",
+  "quant": "UD-IQ4_XS",
+  "run": 1,
+  "agent": "opencode 2.1.2",
+  "score": 63,
+  "verdict": "PARTIAL",
+  "duration_min": 228,
+  "context": 131072,
+  "kv_cache": "q8_0",
+  "tok_s": 23.5
+}
