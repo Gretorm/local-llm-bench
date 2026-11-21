@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Cluster Craft — Voxel Survival</title>
+  <meta name="description" content="A voxel survival world built in the browser. No install, no server.">
+  <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <div id="vignette"></div>
+  <div id="crosshair"></div>
+  <div id="crack"></div>
+
+  <div id="hud">
+    <div id="hud-left">
+      <div id="clock">12:00</div>
+      <div id="fps">0 fps</div>
+    </div>
+    <div id="hud-right">
+      <div id="coords">x 0 y 0 z 0</div>
+      <button id="toggle-fly" class="hud-btn">✈ Fly</button>
+    </div>
+  </div>
+
+  <div id="hotbar"></div>
+
+  <div id="hint">Left-click: break &nbsp;·&nbsp; Right-click: place &nbsp;·&nbsp; 1-9 / wheel: hotbar &nbsp;·&nbsp; E: inventory &nbsp;·&nbsp; F: fly &nbsp;·&nbsp; WASD: move</div>
+
+  <div id="toast"></div>
+
+  <!-- Title screen -->
+  <div id="title-screen" class="open">
+    <div class="title-inner">
+      <div class="title-badge">· voxel survival ·</div>
+      <h1>CLUSTER<br>CRAFT</h1>
+      <p class="subtitle">A procedurally generated world, growing in your browser.<br>
+      Forge, smash, build and explore — no account, no download.</p>
+      <button id="play-btn">▶&nbsp; Click to Play</button>
+      <button id="new-world-btn" class="secondary">New world</button>
+      <div class="title-controls">
+        <span><b>WASD</b> move</span><span><b>Mouse</b> look</span><span><b>LMB</b> break</span><span><b>RMB</b> place</span><span><b>E</b> inventory</span><span><b>F</b> fly</span><span><b>Space</b> jump</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause overlay -->
+  <div id="pause-overlay">
+    <div class="panel">
+      <h2>PAUSED</h2>
+      <p class="hint">The world holds its breath.</p>
+      <button id="resume-btn">▶ Resume</button>
+      <button id="pause-new-world" class="secondary">✦ New world</button>
+      <button id="pause-quit" class="secondary">⌂ Quit to title</button>
+      <div class="panel-controls">
+        <div><b>WASD</b> Move &nbsp; <b>Space</b> Jump</div>
+        <div><b>LMB</b> Break &nbsp; <b>RMB</b> Place</div>
+        <div><b>1-9 / wheel</b> Hotbar &nbsp; <b>E</b> Inventory</div>
+        <div><b>F</b> Fly / land &nbsp; <b>P</b> Pause &nbsp; <b>Shift</b> sprint</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inventory overlay -->
+  <div id="inventory-overlay">
+    <div id="inventory-panel">
+      <h2>INVENTORY</h2>
+      <p class="hint">Click a block to load it into the current hotbar slot.<br><span class="dim">Esc / E / right-click-away to close</span></p>
+      <div id="inventory-grid"></div>
+    </div>
+  </div>
+
+  <!-- Touch controls -->
+  <div id="touch-controls">
+    <div id="touch-pause" title="Pause">II</div>
+    <div id="touch-move"><div class="knob"></div></div>
+    <div id="touch-look"></div>
+    <div id="touch-right">
+      <button id="touch-jump" class="touch-btn">⬆</button>
+      <button id="touch-break" class="touch-btn danger">⛏</button>
+      <button id="touch-place" class="touch-btn">◈</button>
+      <button id="touch-fly" class="touch-btn">✈</button>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js?v=8"></script>
+  <script src="js/config.js?v=8"></script>
+  <script src="js/textures.js?v=8"></script>
+  <script src="js/world.js?v=8"></script>
+  <script src="js/sky.js?v=8"></script>
+  <script src="js/mesher.js?v=8"></script>
+  <script src="js/raycast.js?v=8"></script>
+  <script src="js/audio.js?v=8"></script>
+  <script src="js/particles.js?v=8"></script>
+  <script src="js/player.js?v=8"></script>
+  <script src="js/renderer.js?v=8"></script>
+  <script src="js/input.js?v=8"></script>
+  <script src="js/inventory.js?v=8"></script>
+  <script src="js/game.js?v=8"></script>
+</body>
+</html>

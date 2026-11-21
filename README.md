@@ -19,11 +19,12 @@ Models ranked by their best run; click a model to see all its runs.
 
 </details>
 
-<details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/inkling2-mini-26b-a3b.md">Inkling 2 Mini 26B-A3B</a></b> UD-IQ4_XS — <b>63/100</b> PARTIAL (best of 1 run: run 1) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/inkling2-mini-26b-a3b/run-1/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/inkling2-mini-26b-a3b/run-1/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/inkling2-mini-26b-a3b/run-1/game">Code</a></summary>
+<details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/inkling2-mini-26b-a3b.md">Inkling 2 Mini 26B-A3B</a></b> UD-IQ3_XXS — <b>67/100</b> PARTIAL (best of 2 runs: run 2) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/inkling2-mini-26b-a3b/run-2/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/inkling2-mini-26b-a3b/run-2/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/inkling2-mini-26b-a3b/run-2/game">Code</a></summary>
 
 | Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |
 |---|---|---|---|---|---|---|---|---|
 | 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/inkling2-mini-26b-a3b/run-1/game/) | **63/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/inkling2-mini-26b-a3b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/inkling2-mini-26b-a3b/run-1/game) | UD-IQ4_XS | 3 h 48 | 131K (KV q8_0) | 23.5 |
+| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/inkling2-mini-26b-a3b/run-2/game/) | **67/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/inkling2-mini-26b-a3b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/inkling2-mini-26b-a3b/run-2/game) | UD-IQ3_XXS | 2 h 17 | 131K (KV q8_0) | 37.4 |
 
 </details>
 
