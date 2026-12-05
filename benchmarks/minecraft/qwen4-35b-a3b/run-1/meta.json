@@ -1,0 +1,14 @@
+{
+  "benchmark": "minecraft",
+  "model": "Qwen4 35B-A3B",
+  "model_slug": "qwen4-35b-a3b",
+  "quant": "UD-IQ2_XS",
+  "run": 1,
+  "agent": "opencode 2.1.2",
+  "score": 50,
+  "verdict": "PARTIAL",
+  "duration_min": 43,
+  "context": 131072,
+  "kv_cache": "q8_0",
+  "tok_s": 85.9
+}

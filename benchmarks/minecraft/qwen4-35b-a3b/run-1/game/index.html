@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoxelCraft — a Minecraft-like browser game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2358a842'/%3E%3Crect y='8' width='16' height='8' fill='%238a6040'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="crosshair"></div>
+  <div id="hearts"></div>
+  <div id="bubbles"></div>
+  <pre id="debug" class="hidden"></pre>
+</div>
+
+<!-- Hotbar -->
+<div id="hotbar"></div>
+
+<!-- Overlays -->
+<div id="water-tint"></div>
+<div id="hurt-flash"></div>
+
+<!-- Inventory -->
+<div id="inventory" class="hidden">
+  <div id="inventory-panel">
+    <h2>Inventory</h2>
+    <p class="hint">Click a block to put it in your selected hotbar slot.</p>
+    <div id="inventory-grid"></div>
+    <p class="hint">Press E to close.</p>
+  </div>
+</div>
+
+<!-- Loading -->
+<div id="loading" class="hidden">
+  <div id="loading-panel">
+    <div id="loading-text">Generating world…</div>
+    <div id="loading-track"><div id="loading-bar"></div></div>
+  </div>
+</div>
+
+<!-- Death screen -->
+<div id="death" class="hidden">
+  <h1>You died!</h1>
+  <button id="respawn-btn">Respawn</button>
+</div>
+
+<!-- Menu -->
+<div id="menu">
+  <div id="menu-panel">
+    <h1>VOXELCRAFT</h1>
+    <div id="menu-sub">An infinite Minecraft-like world, made entirely of code.</div>
+
+    <div class="menu-row">
+      <label for="seed-input">World seed</label>
+      <input type="number" id="seed-input" placeholder="random">
+    </div>
+
+    <div class="menu-row">
+      <label for="volume">Volume</label>
+      <input type="range" id="volume" min="0" max="1" step="0.05" value="0.5">
+    </div>
+
+    <button id="play-btn">Play</button>
+    <button id="new-world-btn">New world</button>
+
+    <div id="controls-help">
+      <h3>Controls</h3>
+      <table>
+        <tr><td>W A S D / Arrows</td><td>Move</td></tr>
+        <tr><td>Mouse</td><td>Look around</td></tr>
+        <tr><td>Left click (hold)</td><td>Mine block</td></tr>
+        <tr><td>Right click</td><td>Place block</td></tr>
+        <tr><td>Middle click</td><td>Pick block</td></tr>
+        <tr><td>Space</td><td>Jump — double-tap to fly</td></tr>
+        <tr><td>Shift</td><td>Sneak / descend while flying</td></tr>
+        <tr><td>Ctrl</td><td>Sprint</td></tr>
+        <tr><td>1–9 / Mouse wheel</td><td>Select hotbar slot</td></tr>
+        <tr><td>E</td><td>Inventory</td></tr>
+        <tr><td>F3</td><td>Debug info</td></tr>
+        <tr><td>Esc</td><td>Pause menu</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
