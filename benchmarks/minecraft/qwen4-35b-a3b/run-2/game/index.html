@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebCraft — a voxel sandbox in your browser</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%235d9c3a'/><rect y='8' width='16' height='8' fill='%238b6b43'/></svg>">
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"></div>
+
+    <div id="debug-panel" class="hidden"></div>
+
+    <div id="bottom-hud">
+      <div id="stats-row">
+        <div id="hearts"></div>
+        <div id="air-bubbles" class="hidden"></div>
+      </div>
+      <div id="hotbar"></div>
+    </div>
+
+    <div id="damage-flash"></div>
+    <div id="water-tint"></div>
+    <div id="toast"></div>
+  </div>
+
+  <!-- ============ Title screen ============ -->
+  <div id="title-screen" class="screen hidden">
+    <h1 class="title-logo">WEB<span>CRAFT</span></h1>
+    <p class="subtitle">A voxel sandbox that runs in your browser</p>
+
+    <div class="title-buttons">
+      <button id="btn-play" class="mc-button">Play New World</button>
+      <button id="btn-continue" class="mc-button hidden">Continue Saved World</button>
+    </div>
+
+    <div class="seed-row">
+      <label for="seed-input">World seed <span>(optional, leave empty for random)</span></label>
+      <input id="seed-input" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 1337 or hello">
+    </div>
+
+    <div class="title-controls">
+      <strong>Controls</strong>
+      <div>WASD move &nbsp;·&nbsp; Mouse look &nbsp;·&nbsp; Space jump</div>
+      <div>Left click: mine &nbsp;·&nbsp; Right click: place &nbsp;·&nbsp; Middle click: pick block</div>
+      <div>1–9 / scroll: hotbar &nbsp;·&nbsp; E: inventory &nbsp;·&nbsp; Double-tap Space: fly</div>
+      <div>Ctrl: sprint &nbsp;·&nbsp; Shift: sneak &nbsp;·&nbsp; F3: debug &nbsp;·&nbsp; M: mute &nbsp;·&nbsp; Esc: menu</div>
+    </div>
+  </div>
+
+  <!-- ============ Loading screen ============ -->
+  <div id="loading-screen" class="screen hidden">
+    <h2>Generating world…</h2>
+    <div id="loading-bar"><div id="loading-fill"></div></div>
+    <div id="loading-text"></div>
+  </div>
+
+  <!-- ============ Pause screen ============ -->
+  <div id="pause-screen" class="screen hidden">
+    <h2>Game Menu</h2>
+    <div class="menu-buttons">
+      <button id="btn-resume" class="mc-button">Back to Game</button>
+      <button id="btn-save-world" class="mc-button">Save World</button>
+      <button id="btn-save-quit" class="mc-button">Save &amp; Quit to Title</button>
+    </div>
+
+    <div class="options">
+      <h3>Options</h3>
+      <label class="opt-row">
+        <span>Render distance: <b id="opt-render-distance-val"></b> chunks</span>
+        <input type="range" id="opt-render-distance" min="2" max="8" step="1">
+      </label>
+      <label class="opt-row">
+        <span>Field of view: <b id="opt-fov-val"></b></span>
+        <input type="range" id="opt-fov" min="60" max="100" step="1">
+      </label>
+      <label class="opt-row">
+        <span>Mouse sensitivity: <b id="opt-sensitivity-val"></b>%</span>
+        <input type="range" id="opt-sensitivity" min="40" max="200" step="5">
+      </label>
+      <label class="opt-check"><input type="checkbox" id="opt-sound"> Sound effects</label>
+      <label class="opt-check"><input type="checkbox" id="opt-clouds"> Clouds</label>
+    </div>
+  </div>
+
+  <!-- ============ Inventory screen ============ -->
+  <div id="inventory-screen" class="screen hidden">
+    <h2>Creative Inventory</h2>
+    <p class="inv-hint">Click a block to put it in the selected hotbar slot below. Press E or Esc to close.</p>
+    <div id="inventory-grid"></div>
+    <div id="inventory-hotbar" class="hotbar"></div>
+  </div>
+
+  <!-- ============ Death screen ============ -->
+  <div id="death-screen" class="screen hidden death">
+    <h2>You died!</h2>
+    <p>Fall damage, drowning and lava are all dangerous. Take a breath and try again.</p>
+    <button id="btn-respawn" class="mc-button">Respawn</button>
+  </div>
+
+  <!-- ============ Scripts (order matters, no build step) ============ -->
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/noise.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/blocks.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/raycast.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
