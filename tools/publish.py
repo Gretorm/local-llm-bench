@@ -32,7 +32,7 @@ def load_runs():
 
 
 def verdict_color(score):
-    return "#2e9e5b" if score >= 70 else "#d08a1a" if score >= 40 else "#c8423b"
+    return "#2e9e5b" if score >= 80 else "#d08a1a" if score >= 40 else "#c8423b"
 
 
 def build_readme(runs):

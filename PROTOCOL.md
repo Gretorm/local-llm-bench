@@ -72,7 +72,7 @@ Evaluated by a human player. The grid is never shown to the model.
 
 **Trivial blocker**: when a game cannot be played at all only because of a bug that a change of at most 2 lines fixes without adding logic (a typo, a missing import or export, a wrong name, a call to the wrong function), the game is scored after that minimal fix and the total is multiplied by **0.75**, rounded. The published game includes that fix, so it can be played; the run notes give the original lines, the strict score and the scaled score (the official one). A bug that needs more than 2 lines or new logic gets no such treatment. (Rule introduced with Qwen3.8 27B run 2; earlier runs were re-checked.)
 
-Verdict: **PASS** ≥ 70, **PARTIAL** 40-69, **FAIL** < 40.
+Verdict: **PASS** ≥ 80, **PARTIAL** 40-79, **FAIL** < 40.
 
 **Playability anchors.** The reference is the real Minecraft, as the prompt asks. Scores fall between anchors; a bug counts once, in the criterion it hurts most.
 
@@ -83,4 +83,4 @@ Verdict: **PASS** ≥ 70, **PARTIAL** 40-69, **FAIL** < 40.
 | Interactions | Break or place only partly works (logic or display missing) | Break and place work and render correctly, hotbar selection | Minecraft rules: break time per material/tool, drops picked up into the inventory, placing uses the inventory, interactive blocks (crafting table, chest, furnace, door) |
 | Content and UI | HUD and menus only (fixed hotbar palette, hearts, pause) | One survival system that works: inventory + crafting, or mobs; sounds | Full survival loop: inventory, crafting, mobs, health/hunger, saves, several biomes, credible sounds |
 
-A PASS needs most of the 10-anchors plus part of the survival content; 90+ means close to Minecraft.
+A PASS needs all the 10-anchors, plus part of the 15-anchors to make up for any point lost elsewhere; 90+ means close to Minecraft.
