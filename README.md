@@ -10,6 +10,16 @@ Protocol, prompt and scoring: [PROTOCOL.md](PROTOCOL.md)
 
 Models ranked by their best run; click a model to see all its runs.
 
+<details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/qwen4-35b-a3b.md">Qwen4 35B-A3B</a></b> UD-IQ4_XS — <b>73/100</b> PARTIAL (best of 3 runs: run 3) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-3/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen4-35b-a3b/run-3/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen4-35b-a3b/run-3/game">Code</a></summary>
+
+| Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-1/game/) | **50/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen4-35b-a3b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen4-35b-a3b/run-1/game) | UD-IQ2_XS | 0 h 43 | 131K (KV q8_0) | 85.9 |
+| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-2/game/) | **66/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen4-35b-a3b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen4-35b-a3b/run-2/game) | UD-IQ3_XXS | 0 h 56 | 131K (KV q8_0) | 45.8 |
+| 3 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-3/game/) | **73/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen4-35b-a3b/run-3/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen4-35b-a3b/run-3/game) | UD-IQ4_XS | 1 h 22 | 131K (KV q8_0) | 75.4 |
+
+</details>
+
 <details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/qwen3.8-27b.md">Qwen3.8 27B</a></b> UD-IQ3_XXS — <b>68/100</b> PARTIAL (best of 2 runs: run 1) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen3.8-27b/run-1/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen3.8-27b/run-1/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen3.8-27b/run-1/game">Code</a></summary>
 
 | Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |
@@ -25,15 +35,6 @@ Models ranked by their best run; click a model to see all its runs.
 |---|---|---|---|---|---|---|---|---|
 | 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/inkling2-mini-26b-a3b/run-1/game/) | **63/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/inkling2-mini-26b-a3b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/inkling2-mini-26b-a3b/run-1/game) | UD-IQ4_XS | 3 h 48 | 131K (KV q8_0) | 23.5 |
 | 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/inkling2-mini-26b-a3b/run-2/game/) | **67/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/inkling2-mini-26b-a3b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/inkling2-mini-26b-a3b/run-2/game) | UD-IQ3_XXS | 2 h 17 | 131K (KV q8_0) | 37.4 |
-
-</details>
-
-<details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/qwen4-35b-a3b.md">Qwen4 35B-A3B</a></b> UD-IQ3_XXS — <b>66/100</b> PARTIAL (best of 2 runs: run 2) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-2/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen4-35b-a3b/run-2/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen4-35b-a3b/run-2/game">Code</a></summary>
-
-| Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |
-|---|---|---|---|---|---|---|---|---|
-| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-1/game/) | **50/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen4-35b-a3b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen4-35b-a3b/run-1/game) | UD-IQ2_XS | 0 h 43 | 131K (KV q8_0) | 85.9 |
-| 2 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-2/game/) | **66/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen4-35b-a3b/run-2/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen4-35b-a3b/run-2/game) | UD-IQ3_XXS | 0 h 56 | 131K (KV q8_0) | 45.8 |
 
 </details>
 

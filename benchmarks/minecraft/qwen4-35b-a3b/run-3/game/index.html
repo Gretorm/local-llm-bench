@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VoxelCraft</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div id="crosshair">+</div>
+  <div id="water-tint"></div>
+  <div id="lava-tint"></div>
+  <div id="damage-flash"></div>
+  <div id="vignette"></div>
+  <div id="debug" class="hidden"></div>
+  <div id="toast"></div>
+
+  <div id="bottom-ui">
+    <div id="status-bars">
+      <div id="hearts" class="bar"></div>
+      <div id="bubbles" class="bar hidden"></div>
+      <div id="hunger" class="bar"></div>
+    </div>
+    <div id="hotbar"></div>
+  </div>
+</div>
+
+<!-- ============ Screens ============ -->
+<div id="screen-title" class="screen">
+  <div class="title-bg"></div>
+  <div class="title-content">
+    <h1 id="game-title">VOXELCRAFT</h1>
+    <div id="splash" class="splash">Made of pixels and noise!</div>
+    <div class="menu-buttons">
+      <button id="btn-continue" class="btn hidden">Continue</button>
+      <button id="btn-new" class="btn">New World</button>
+      <button id="btn-settings-title" class="btn">Options...</button>
+      <button id="btn-controls-title" class="btn">Controls</button>
+    </div>
+    <div id="new-world-panel" class="panel hidden">
+      <h2>Create New World</h2>
+      <label>World seed <span class="hint">(leave blank for random)</span>
+        <div class="row">
+          <input id="seed-input" type="text" placeholder="e.g. 12345 or any text">
+          <button id="btn-random-seed" class="btn small">Random</button>
+        </div>
+      </label>
+      <label>Game mode</label>
+      <div class="row modes">
+        <button id="mode-survival" class="btn small mode-btn selected">Survival</button>
+        <button id="mode-creative" class="btn small mode-btn">Creative</button>
+      </div>
+      <div class="row">
+        <button id="btn-create" class="btn">Create World</button>
+        <button id="btn-cancel-new" class="btn">Back</button>
+      </div>
+      <p class="hint">Existing save will be overwritten.</p>
+    </div>
+    <div id="controls-panel" class="panel hidden">
+      <h2>Controls</h2>
+      <div class="controls-grid">
+        <span><b>W A S D</b></span><span>Move</span>
+        <span><b>Space</b></span><span>Jump / swim up</span>
+        <span><b>Shift</b></span><span>Sneak (slow, no ledge fall)</span>
+        <span><b>Ctrl / double-W</b></span><span>Sprint</span>
+        <span><b>Space x2</b></span><span>Fly (creative only)</span>
+        <span><b>Mouse</b></span><span>Look</span>
+        <span><b>Left click</b></span><span>Break block / attack</span>
+        <span><b>Right click</b></span><span>Place block / use / eat</span>
+        <span><b>Middle click</b></span><span>Pick block</span>
+        <span><b>1-9 / wheel</b></span><span>Select hotbar slot</span>
+        <span><b>Q</b></span><span>Drop item (Ctrl+Q: whole stack)</span>
+        <span><b>E</b></span><span>Inventory</span>
+        <span><b>Esc</b></span><span>Game menu</span>
+        <span><b>F3</b></span><span>Debug info</span>
+        <span><b>F5</b></span><span>Toggle third person</span>
+        <span><b>M</b></span><span>Mute / unmute all sound</span>
+      </div>
+      <div class="row"><button id="btn-controls-back" class="btn">Back</button></div>
+    </div>
+    <div id="settings-panel" class="panel hidden">
+      <h2>Options</h2>
+      <label>Render distance
+        <select id="opt-render">
+          <option value="3">Far (short)</option>
+          <option value="4">Normal</option>
+          <option value="6" selected>Far</option>
+          <option value="8">Extreme</option>
+        </select>
+      </label>
+      <label><input id="opt-music" type="checkbox" checked> Music</label>
+      <label><input id="opt-sfx" type="checkbox" checked> Sound effects</label>
+      <label><input id="opt-bob" type="checkbox" checked> View bobbing</label>
+      <div class="row"><button id="btn-settings-back" class="btn">Done</button></div>
+    </div>
+  </div>
+  <div id="title-footer">VoxelCraft 1.0 &mdash; a browser Minecraft-style game. Not affiliated with Mojang.</div>
+</div>
+
+<div id="screen-loading" class="screen hidden">
+  <div class="loading-box">
+    <div id="loading-text">Generating world...</div>
+    <div class="progress"><div id="loading-bar"></div></div>
+  </div>
+</div>
+
+<div id="screen-pause" class="screen hidden">
+  <div class="pause-box">
+    <h2>Game Menu</h2>
+    <button id="btn-resume" class="btn">Back to Game</button>
+    <button id="btn-pause-settings" class="btn">Options...</button>
+    <button id="btn-save-quit" class="btn">Save and Quit to Title</button>
+    <div id="pause-settings" class="panel hidden">
+      <label>Render distance
+        <select id="opt-render2">
+          <option value="3">Far (short)</option>
+          <option value="4">Normal</option>
+          <option value="6" selected>Far</option>
+          <option value="8">Extreme</option>
+        </select>
+      </label>
+      <label><input id="opt-music2" type="checkbox" checked> Music</label>
+      <label><input id="opt-sfx2" type="checkbox" checked> Sound effects</label>
+      <label><input id="opt-bob2" type="checkbox" checked> View bobbing</label>
+      <div class="row"><button id="btn-pause-settings-back" class="btn">Back</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="screen-death" class="screen hidden">
+  <div class="death-box">
+    <h2>You died!</h2>
+    <div id="death-reason"></div>
+    <button id="btn-respawn" class="btn">Respawn</button>
+    <button id="btn-death-title" class="btn">Title Screen</button>
+  </div>
+</div>
+
+<!-- ============ Container screens (inventory / crafting / furnace) ============ -->
+<div id="screen-container" class="screen hidden">
+  <div class="container-box">
+    <div id="container-title">Crafting</div>
+    <div id="container-area"></div>
+  </div>
+</div>
+<div id="cursor-item" class="hidden"></div>
+<div id="tooltip" class="hidden"></div>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/util.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/player.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

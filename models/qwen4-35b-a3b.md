@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Weights | `Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf` (12.95 GB, run 1) and `Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf` (17.21 GB, run 2), with the n-gram table `-00002-of-00002.gguf` (11.52 GB, the same for every Unsloth quant up to UD-Q4_K_XL), [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), and the vision projector `mmproj-F16.gguf`. Downloaded from Unsloth's ModelScope mirror (the Hugging Face CDN was very slow on release week); every file matches the SHA-256 published on Hugging Face |
+| Weights | `Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf` (12.95 GB, run 1), `Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf` (17.21 GB, run 2) and `Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf` (20.52 GB, run 3, with the updated MTP head published by Qwen), with the n-gram table `-00002-of-00002.gguf` (11.52 GB, the same for every Unsloth quant up to UD-Q4_K_XL), [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), and the vision projector `mmproj-F16.gguf`. Downloaded from Unsloth's ModelScope mirror (the Hugging Face CDN was very slow on release week); every file matches the SHA-256 published on Hugging Face |
 | Base | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (Apache-2.0), a Mixture-of-Experts model: 35B parameters, 3B active, 256 experts (8 routed + 1 shared). 40 layers: 10 × (3 Gated DeltaNet linear-attention layers + 1 sparse-attention layer). A 20B n-gram embedding table, a built-in MTP drafter, context up to 1M tokens, vision input, thinking on by default |
-| Engine | llama.cpp b12994, official Vulkan build (Qwen4 support from [ggml-org/llama.cpp#33626](https://github.com/ggml-org/llama.cpp/pull/33626)) |
-| Memory | Run 1 (UD-IQ2_XS): 14.8 GB of VRAM at load with the desktop and a video playing, the experts of layers 0-1 in system RAM. Run 2 (UD-IQ3_XXS): 14.9 GB of VRAM at load (no video), the experts of layers 0-11 in system RAM. The n-gram table stays in system RAM, read on demand from disk |
+| Engine | llama.cpp, official Vulkan build: b12994 (runs 1 and 2), b13077 (run 3) (Qwen4 support from [ggml-org/llama.cpp#33626](https://github.com/ggml-org/llama.cpp/pull/33626)) |
+| Memory | Run 1 (UD-IQ2_XS): 14.8 GB of VRAM at load with the desktop and a video playing, the experts of layers 0-1 in system RAM. Run 2 (UD-IQ3_XXS): 14.9 GB of VRAM at load (no video), the experts of layers 0-11 in system RAM. Run 3 (UD-IQ4_XS): 14.9 GB of VRAM at most, the experts of layers 0-32 pinned in system RAM (13.7 GiB) with the most used ones cached in VRAM; 32 GB of RAM is just enough. The n-gram table stays in system RAM, read on demand from disk |
 
 ## Server settings
 
@@ -19,10 +19,18 @@ Run 1 (UD-IQ2_XS), run 2 (UD-IQ3_XXS) with `-ncmoe 12` instead of `-ncmoe 2`:
 --ctx-checkpoints 16 --cache-ram 4096
 ```
 
+Run 3 (UD-IQ4_XS): the same, with these options added or changed:
+
+```
+-ncmoe 33 --moe-cache-mib 5000 -lm none -ub 1024
+--spec-type draft-mtp --spec-draft-n-max 3 --spec-draft-sampling probabilistic
+--spec-draft-n-ubatch 512 -ctkd q8_0 -ctvd q8_0 --cache-ram 2048
+```
+
 - Sampling from the model card.
 - Only the 10 sparse-attention layers keep a KV cache: about 1.7 GB at 131K tokens with an 8-bit cache.
 - The vision projector runs on the CPU (no VRAM).
-- The MTP drafter is not used: at the same VRAM it was not faster (62-65 % of drafted tokens accepted at temperature 0, less at the run's sampling), and its memory pays for more expert layers on the GPU.
+- The MTP drafter is not used in runs 1 and 2: at the same VRAM it was not faster (62-65 % of drafted tokens accepted at temperature 0, less at the run's sampling), and its memory pays for more expert layers on the GPU.
 
 ## Quant choice
 
@@ -40,13 +48,35 @@ Run 1 aimed at speed, run 2 at quality with a target of about 50 tok/s:
 
 At the run's sampling (temperature 1.0, thinking on), UD-IQ2_XS gives 91 tok/s at 20K. With UD-IQ3_XXS the MTP drafter falls to 43-47 tok/s at that sampling (49-58 % of drafts accepted), below the same quant without it. Each expert layer kept in RAM costs about 3-4 tok/s. Unsloth's KLD figures: 0.162 for UD-IQ2_XS, 0.076 for UD-IQ3_XXS.
 
+## Expert cache (run 3)
+
+Run 3 uses a bigger quant than the VRAM can hold and is still faster than run 2:
+
+| Config (llama.cpp b13077) | VRAM (dedicated / shared) | tok/s (temperature 0, short → 20K) | Prompt tok/s at 20K | tok/s at the run's sampling, 20K |
+|---|---|---|---|---|
+| UD-IQ3_XXS, no MTP, experts of 12 layers in RAM (run 2 settings) | 14.81 / 0.20 GB | 50 → 47 | 769 | — |
+| UD-IQ3_XXS + MTP 2, all experts in RAM, 8192 MiB cache, memory-mapped | 13.87 / 0.33 GB | 52 → 50 | 295 | — |
+| same, experts pinned in RAM (`-lm none`) | 13.89 / 14.19 GB | 67 → 62 | 1,067 | — |
+| UD-IQ4_XS + MTP 2, all experts pinned in RAM (17.1 GiB), 6000 MiB cache | 14.37 / 14.61 GB | 5 → 5 | 821 | — |
+| UD-IQ4_XS, no MTP, experts of 31 layers pinned, 5800 MiB cache | 14.75 / 13.14 GB | 49 → 45 | 1,600 | 45-47 |
+| UD-IQ4_XS + MTP 3, experts of 33 layers pinned, 5800 MiB cache | 15.09 / 14.08 GB | 85 → 85 | 1,447 | 59-71 |
+| same, probabilistic draft sampling | 15.14 / 14.10 GB | 87 → 90 | 1,453 | 74-85 |
+| **same, 5000 MiB cache** (run 3) | **14.68 / 14.07 GB** | **85 → 89** | **1,410** | **77-84** |
+
+- `-lm none` is what makes the expert cache useful on this AMD card: it pins the experts in RAM, which `-lm auto` only does with CUDA. With memory-mapped experts, prompts collapse.
+- Two limits on this PC: Vulkan buffers are capped at 2 GiB on Windows ([ggml-org/llama.cpp#33817](https://github.com/ggml-org/llama.cpp/issues/33817)), which limits the cache to about 5800 MiB with this quant, and speed collapses with 17 GiB of pinned experts. Keeping the experts of 7 layers fixed in VRAM avoids both.
+- `--spec-draft-sampling probabilistic` keeps the MTP drafter useful at temperature 1.0.
+
 ## Runs
 
 | Benchmark | Run | Score | Notes |
 |---|---|---|---|
 | Minecraft | 1 | 50/100 PARTIAL | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-1/notes.md) |
 | Minecraft | 2 | 66/100 PARTIAL | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-2/notes.md) |
+| Minecraft | 3 | 73/100 PARTIAL | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-3/notes.md) |
 
 Run 1, with the 2-bit quant, is the fastest run on this setup so far (43 minutes at 86 tok/s, no intervention) and builds a no-dependency game with its own WebGL2 renderer, biomes, water, day/night, health and sounds. It tests its game in the browser tool and fixes a blank renderer, but never plays it: breaking a block freezes the world, collisions snap the player back and the game crashes at random.
 
 Run 2, with the 3-bit quant (46 tok/s, 56 minutes, no intervention), fixes run 1's freeze, crashes and broken icons and builds a much richer and very smooth world: 6 biomes, caves, ores, a moon and stars, saves, options, progressive mining that works perfectly. But its movement is mirrored with the camera and its collisions throw the player through the world or snap them a block up, which its page-script tests never caught.
+
+Run 3, with the 4-bit quant (75 tok/s, 82 minutes, no intervention), is the first game of this benchmark with real survival mechanics: crafting, a furnace, tools with durability, hunger and mobs, with correct movement and very smooth play. But broken blocks stay drawn, mobs cannot be hit, the first spawn of a survival world is deadly, and the ores, caves and several biomes announced in its README are missing.
