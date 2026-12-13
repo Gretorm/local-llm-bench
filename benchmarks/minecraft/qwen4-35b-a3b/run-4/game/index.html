@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebCraft — a Minecraft-like world in your browser</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%237a5230'/%3E%3Crect width='16' height='5' fill='%235a9c3c'/%3E%3Crect x='2' y='8' width='3' height='3' fill='%235e3f24'/%3E%3Crect x='9' y='11' width='4' height='3' fill='%235e3f24'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud">
+    <div id="crosshair"></div>
+    <div id="debug"></div>
+    <div id="toast"></div>
+    <div id="bottom-hud">
+      <div id="stats-row">
+        <div id="hearts"></div>
+        <div id="food"></div>
+      </div>
+      <div id="hotbar"></div>
+    </div>
+  </div>
+  <div id="vignette"></div>
+  <div id="water-overlay"></div>
+  <div id="cursor-item"><img draggable="false"><span class="count"></span></div>
+
+  <!-- ============ Main menu ============ -->
+  <div id="menu-main" class="screen">
+    <div class="panel menu-panel">
+      <h1 class="title">WEB<span>CRAFT</span></h1>
+      <p class="subtitle">A tiny Minecraft-like world, made entirely of code.</p>
+      <label class="field">World seed
+        <input id="seed-input" type="text" placeholder="blank = random" autocomplete="off">
+      </label>
+      <label class="field">Render distance
+        <select id="rd-select">
+          <option value="4">Short (4 chunks)</option>
+          <option value="6">Cozy (6 chunks)</option>
+          <option value="8">Normal (8 chunks)</option>
+          <option value="10">Tall (10 chunks)</option>
+          <option value="12">Far (12 chunks)</option>
+        </select>
+      </label>
+      <label class="field row">Music <input id="music-toggle" type="checkbox" checked></label>
+      <label class="field">Sound effects
+        <input id="sfx-range" type="range" min="0" max="100" value="50">
+      </label>
+      <button id="btn-play" class="btn">Play</button>
+      <button id="btn-new" class="btn">New World</button>
+      <div id="autotest-status" class="status">engine ready</div>
+      <div class="help">
+        WASD move &middot; Space jump &middot; Ctrl sprint &middot; Shift sneak<br>
+        Left-click mine/attack &middot; Right-click place/use &middot; Q drop<br>
+        1-9 / scroll select item &middot; E inventory &middot; F3 debug &middot; Esc pause
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Pause menu ============ -->
+  <div id="menu-pause" class="screen">
+    <div class="panel menu-panel">
+      <h2>Game Menu</h2>
+      <button id="btn-resume" class="btn">Back to Game</button>
+      <button id="btn-save-quit" class="btn">Save &amp; Quit to Title</button>
+      <p class="help">Settings (render distance, music, sound) live on the title screen.<br>Progress autosaves every 45 seconds.</p>
+    </div>
+  </div>
+
+  <!-- ============ Death screen ============ -->
+  <div id="menu-death" class="screen">
+    <div class="panel menu-panel">
+      <h2 class="death-title">You died!</h2>
+      <p class="help">Your inventory is kept (a simplification vs. Minecraft).</p>
+      <button id="btn-respawn" class="btn">Respawn</button>
+    </div>
+  </div>
+
+  <!-- ============ Inventory (with 2x2 crafting) ============ -->
+  <div id="overlay-inventory" class="screen overlay">
+    <div class="panel inv-panel">
+      <h3>Inventory</h3>
+      <div class="inv-body">
+        <div id="inv-main-area">
+          <div id="inv-panel">
+            <div id="inv-grid" class="slot-grid inv3"></div>
+            <div id="inv-hotbar" class="slot-grid inv1"></div>
+          </div>
+          <div id="craft2-wrap" class="craft-area">
+            <div class="craft-label">Craft</div>
+            <div class="craft-row">
+              <div id="craft-grid" class="slot-grid craft2"></div>
+              <div class="arrow">&#10142;</div>
+              <div id="craft-out" class="slot out"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button id="btn-inv-close" class="btn">Close (E)</button>
+    </div>
+  </div>
+
+  <!-- ============ Crafting table (3x3) ============ -->
+  <div id="overlay-crafting" class="screen overlay">
+    <div class="panel inv-panel">
+      <h3>Crafting Table</h3>
+      <div class="inv-body">
+        <div id="craft-inv-area"></div>
+        <div class="craft-area">
+          <div class="craft-label">Craft</div>
+          <div class="craft-row">
+            <div id="craft3-grid" class="slot-grid craft3"></div>
+            <div class="arrow">&#10142;</div>
+            <div id="craft3-out" class="slot out"></div>
+          </div>
+        </div>
+      </div>
+      <button id="btn-craft-close" class="btn">Close</button>
+    </div>
+  </div>
+
+  <!-- Load order matters: dependencies first. Classic scripts so it also
+       runs straight from file:// without a web server. -->
+  <script src="js/util.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/blocks.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/mesher.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      try {
+        Game.boot();
+      } catch (e) {
+        console.error(e);
+        var el = document.getElementById("autotest-status");
+        if (el) el.textContent = "Startup error: " + e.message;
+        alert("Startup error: " + e.message);
+      }
+    });
+  </script>
+</body>
+</html>
