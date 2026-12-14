@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voxelcraft — browser voxel sandbox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game"></div>
+
+<!-- in-game HUD -->
+<div id="hud">
+  <div id="crosshair"></div>
+  <div id="debug"></div>
+  <div id="bottom-ui">
+    <div id="hearts"></div>
+    <div id="hotbar"></div>
+  </div>
+  <div id="item-name"></div>
+</div>
+<div id="water-overlay"></div>
+<div id="damage-overlay"></div>
+<div id="toast"></div>
+
+<!-- loading -->
+<div id="loading" class="screen">
+  <div class="panel">
+    <h1 class="title">VOXELCRAFT</h1>
+    <div class="bar"><div id="load-fill"></div></div>
+    <div id="load-text">Generating world…</div>
+  </div>
+</div>
+
+<!-- main menu -->
+<div id="menu" class="screen hidden">
+  <div class="panel">
+    <h1 class="title">VOXELCRAFT</h1>
+    <p class="sub">A voxel sandbox in your browser.<br>Every texture, sound and mesh is generated in code.</p>
+    <div id="save-note"></div>
+    <div class="row">
+      <input id="seed-input" type="text" placeholder="World seed (blank = random)" maxlength="32" autocomplete="off">
+    </div>
+    <div class="row">
+      <button id="btn-play" class="btn big">Play</button>
+      <button id="btn-new" class="btn">New world</button>
+    </div>
+    <div class="controls-help">
+      <b>Controls</b>
+      <span>WASD — move · Mouse — look · Space — jump / swim / fly up</span>
+      <span>Left click (hold) — mine · Right click — place · Middle click — pick block</span>
+      <span>1–9 / scroll — hotbar · E — inventory · F — fly · Shift — sneak / fly down</span>
+      <span>Double-tap W — sprint · M — mute · F1 — hide HUD · F3 — debug info</span>
+    </div>
+  </div>
+</div>
+
+<!-- pause -->
+<div id="pause" class="screen hidden">
+  <div class="panel">
+    <h2>Game paused</h2>
+    <div class="row"><button id="btn-resume" class="btn big">Resume</button></div>
+    <div class="row"><button id="btn-reset" class="btn danger">Reset world…</button></div>
+    <div class="controls-help">
+      <span>The world autosaves every 15 seconds and when you leave the page.</span>
+    </div>
+  </div>
+</div>
+
+<!-- inventory -->
+<div id="inventory" class="screen hidden">
+  <div class="panel wide">
+    <h2>Inventory</h2>
+    <p class="sub">Click a block to put it in the selected hotbar slot.</p>
+    <div id="inv-grid"></div>
+    <div class="row"><button id="btn-inv-close" class="btn">Close (E)</button></div>
+  </div>
+</div>
+
+<!-- death -->
+<div id="death" class="screen hidden">
+  <div class="panel">
+    <h2 class="death-title">You died!</h2>
+    <p class="sub">Fall damage is real. Watch those cliffs.</p>
+    <div class="row"><button id="btn-respawn" class="btn big">Respawn</button></div>
+  </div>
+</div>
+
+<script src="js/three.min.js"></script>
+<script src="js/noise.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/world.js"></script>
+<script src="js/mesher.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/player.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

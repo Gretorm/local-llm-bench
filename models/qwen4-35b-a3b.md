@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Weights | `Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf` (12.95 GB, run 1), `Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf` (17.21 GB, run 2) and `Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf` (20.52 GB, run 3, with the updated MTP head published by Qwen) from [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF); GSQ-RCO-IQ3_XXS from ISTA-DASLab (15.54 GB, runs 4 and 5). All with the n-gram table `-00002-of-00002.gguf` (11.52 GB, the same for every Unsloth quant up to UD-Q4_K_XL) and the vision projector `mmproj-F16.gguf`. The Unsloth files were downloaded from Unsloth's ModelScope mirror (the Hugging Face CDN was very slow on release week); every file matches the SHA-256 published on Hugging Face |
+| Weights | `Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf` (12.95 GB, run 1), `Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf` (17.21 GB, run 2) and `Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf` (20.52 GB, run 3, with the updated MTP head published by Qwen) from [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF); GSQ-RCO-IQ3_XXS from ISTA-DASLab (15.54 GB, runs 4 and 5); `Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf` (30.45 GB, runs 6 and 7) with its own Q8_0 n-gram table (21.76 GB), from Unsloth. Runs 1 to 5 with the n-gram table `-00002-of-00002.gguf` (11.52 GB, the same for every Unsloth quant up to UD-Q4_K_XL) and the vision projector `mmproj-F16.gguf`. The Unsloth files were downloaded from Unsloth's ModelScope mirror (the Hugging Face CDN was very slow on release week); every file matches the SHA-256 published on Hugging Face |
 | Base | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (Apache-2.0), a Mixture-of-Experts model: 35B parameters, 3B active, 256 experts (8 routed + 1 shared). 40 layers: 10 × (3 Gated DeltaNet linear-attention layers + 1 sparse-attention layer). A 20B n-gram embedding table, a built-in MTP drafter, context up to 1M tokens, vision input, thinking on by default |
-| Engine | llama.cpp, official Vulkan build: b12994 (runs 1 and 2), b13077 (run 3) (Qwen4 support from [ggml-org/llama.cpp#33626](https://github.com/ggml-org/llama.cpp/pull/33626)). Runs 4 and 5: [Strata](https://github.com/Niko1221/Strata) engine 0.1.79, HIP build for the RX 9070 |
-| Memory | Run 1 (UD-IQ2_XS): 14.8 GB of VRAM at load with the desktop and a video playing, the experts of layers 0-1 in system RAM. Run 2 (UD-IQ3_XXS): 14.9 GB of VRAM at load (no video), the experts of layers 0-11 in system RAM. Run 3 (UD-IQ4_XS): 14.9 GB of VRAM at most, the experts of layers 0-32 pinned in system RAM (13.7 GiB) with the most used ones cached in VRAM; 32 GB of RAM is just enough. Runs 4 and 5 (GSQ-RCO-IQ3_XXS): 9.15 GiB of experts in VRAM, the others pinned in system RAM when needed. The n-gram table stays in system RAM, read on demand from disk |
+| Engine | llama.cpp, official Vulkan build: b12994 (runs 1 and 2), b13077 (runs 3, 6 and 7) (Qwen4 support from [ggml-org/llama.cpp#33626](https://github.com/ggml-org/llama.cpp/pull/33626)). Runs 4 and 5: [Strata](https://github.com/Niko1221/Strata) engine 0.1.79, HIP build for the RX 9070 |
+| Memory | Run 1 (UD-IQ2_XS): 14.8 GB of VRAM at load with the desktop and a video playing, the experts of layers 0-1 in system RAM. Run 2 (UD-IQ3_XXS): 14.9 GB of VRAM at load (no video), the experts of layers 0-11 in system RAM. Run 3 (UD-IQ4_XS): 14.9 GB of VRAM at most, the experts of layers 0-32 pinned in system RAM (13.7 GiB) with the most used ones cached in VRAM; 32 GB of RAM is just enough. Runs 4 and 5 (GSQ-RCO-IQ3_XXS): 9.15 GiB of experts in VRAM, the others pinned in system RAM when needed. Runs 6 and 7 (UD-Q6_K_XL): 14.9 GB of VRAM, the experts of layers 0-31 memory-mapped in system RAM (which they fill: 0.25 GB left at the lowest, without a visible slowdown). The n-gram table stays in system RAM, read on demand from disk |
 
 ## Server settings
 
@@ -32,6 +32,14 @@ Runs 4 and 5 (GSQ-RCO-IQ3_XXS, Strata):
 ```
 strata launch --family qwen4-35b-a3b --context 131072 --kv int8 --vision cpu
 --parallel 1 --tune skip --set STRATA_RAM_KEEP_GIB=3
+```
+
+Runs 6 and 7 (UD-Q6_K_XL): the settings of run 1 with its own n-gram table, the environment variable `GGML_VK_ALLOW_GRAPHICS_QUEUE=1`, and these options added or changed:
+
+```
+-ncmoe 32 --moe-cache-mib 2400 --moe-cache-cpu-share 1.0 -ub 1024
+--spec-type draft-mtp --spec-draft-n-max 3 --spec-draft-sampling probabilistic
+--spec-draft-n-ubatch 512 -ctkd q8_0 -ctvd q8_0 --cache-ram 2048
 ```
 
 - Sampling from the model card.
@@ -87,6 +95,19 @@ Same machine state for every row; the last column is the average of 3 runs:
 - These speeds were measured with Strata engine 0.1.76; runs 4 and 5 used 0.1.79.
 - ISTA-DASLab reports 100.2 % of the BF16 score on 5 benchmarks for this quant and publishes no KLD. Runs 4 and 5 use the IQ4_NL n-gram table of the Unsloth quants instead of the recommended Q8_0 or BF16 one.
 
+## Best quality (runs 6 and 7)
+
+Goal: the most precise quant at 30 tok/s or more. Unsloth's KLD figures: 0.053 for UD-IQ4_XS, 0.038 for UD-Q4_K_XL, 0.025 for UD-Q6_K_XL.
+
+| Config (llama.cpp b13077) | VRAM (dedicated / shared) | tok/s (temperature 0, short → 20K) | Prompt tok/s at 20K | tok/s at the run's sampling, 20K |
+|---|---|---|---|---|
+| UD-Q4_K_XL + MTP 3, experts of 27 layers pinned, 2400 MiB cache | 14.91 / 15.01 GB | 48 → 46 | 274 | 43-44 |
+| UD-Q6_K_XL, no MTP, experts of 27 layers in RAM, no cache | 13.82 / 0.34 GB | 31 → 34 | 482 | 33 |
+| UD-Q6_K_XL + MTP 2, all experts in RAM, 5800 MiB cache, misses on the CPU | 12.97 / 0.39 GB | 37 → 41 | 317 | 40-41 |
+| **UD-Q6_K_XL + MTP 3, experts of 32 layers in RAM, 2400 MiB cache, misses on the CPU** (runs 6 and 7) | **14.59 / 0.40 GB** | **42 → 51** | **428** | **49-50** |
+
+- `--moe-cache-cpu-share 1.0` makes the CPU compute the experts missing from the cache instead of sending them to the GPU. The experts can then stay memory-mapped, without the limit on pinned memory (about half of the RAM): this 30 GB quant runs faster than the 25 GB one with pinned experts.
+
 ## Runs
 
 | Benchmark | Run | Score | Notes |
@@ -96,6 +117,8 @@ Same machine state for every row; the last column is the average of 3 runs:
 | Minecraft | 3 | 73/100 PARTIAL | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-3/notes.md) |
 | Minecraft | 4 | 66/100 PARTIAL | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-4/notes.md) |
 | Minecraft | 5 | 65/100 PARTIAL | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-5/notes.md) |
+| Minecraft | 6 | 60/100 PARTIAL (provisional) | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-6/notes.md) |
+| Minecraft | 7 | 62/100 PARTIAL (provisional) | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-7/notes.md) |
 
 Run 1, with the 2-bit quant, (86 tok/s, 43 minutes, no intervention) builds a no-dependency game with its own WebGL2 renderer, biomes, water, day/night, health and sounds. It tests its game in the browser tool and fixes a blank renderer, but never plays it: breaking a block freezes the world, collisions snap the player back and the game crashes at random.
 
@@ -106,3 +129,7 @@ Run 3, with the 4-bit quant (75 tok/s, 82 minutes, no intervention), is the firs
 Run 4, with a 3-bit quant on the Strata engine (121 tok/s, 55 minutes, no intervention), writes everything itself, renderer included. Its mining, inventory and crafting work well, and its world has ores, caves and 6 biomes. But the mouse is inverted up/down, the mobs are invisible, the plants show the whole texture sheet, and the ground around the start point is not drawn.
 
 Run 5, with the same setup as run 4 (121 tok/s, 20 minutes, no intervention), stops much earlier with a creative sandbox on three.js: clean rendering, correct movement, flying, sounds and saves. But water cannot be left without flying, only plains exist although 4 biomes are announced, and there is no survival, crafting or mob.
+
+Run 6, with the 6-bit quant (49 tok/s, 64 minutes, no intervention), is a clean creative sandbox with 5 landscapes, correct collisions and saves. But its movement is mirrored with the camera, as in run 2: the agent only tested walking without turning.
+
+Run 7, with the same setup as run 6 (47 tok/s, 59 minutes, no intervention), moves correctly and adds hearts, fall damage, mining cracks and a held block. But water cannot be left without flying, every block icon shows the same grass block, and textures are rotated on two sides of each block.
