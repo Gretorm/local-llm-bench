@@ -45,8 +45,8 @@ At the run's sampling (temperature 1.0, thinking on), UD-IQ4_XS gives 37 tok/s a
 
 | Benchmark | Run | Score | Notes |
 |---|---|---|---|
-| Minecraft | 1 | 63/100 PARTIAL | [notes](../benchmarks/minecraft/inkling2-mini-26b-a3b/run-1/notes.md) |
-| Minecraft | 2 | 67/100 PARTIAL | [notes](../benchmarks/minecraft/inkling2-mini-26b-a3b/run-2/notes.md) |
+| Minecraft | 1 | 49/100 PARTIAL (progression grid; was 63) | [notes](../benchmarks/minecraft/inkling2-mini-26b-a3b/run-1/notes.md) |
+| Minecraft | 2 | 55/100 PARTIAL (progression grid; was 67) | [notes](../benchmarks/minecraft/inkling2-mini-26b-a3b/run-2/notes.md) |
 
 Run 1 produces the most complete game structure on this setup so far and tests it end to end in the browser tool, without any intervention, but misses that water never generates and that some README features do not work. The run took nearly four hours: very long thinking, and a model server slowed down after an hour when part of its GPU memory moved to system RAM.
 

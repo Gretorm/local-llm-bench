@@ -5,7 +5,7 @@
   "quant": "UD-Q4_K_XL",
   "run": 1,
   "agent": "opencode 2.1.2",
-  "score": 28,
+  "score": 20,
   "verdict": "FAIL",
   "duration_min": 64,
   "context": 131072,

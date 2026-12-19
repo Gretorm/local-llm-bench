@@ -1,6 +1,6 @@
 # Minecraft — Qwen4 35B-A3B (UD-IQ2_XS) — run 1
 
-**Score: 50/100 — PARTIAL** (a no-dependency voxel game, "VoxelCraft", with its own WebGL2 renderer: procedurally textured terrain with biomes, trees, lakes, beaches, flowers, clouds, a day/night cycle, health and air bubbles, drowning and fall damage, a held block and synthesized sounds; but some block faces are offset or missing, collisions randomly snap the player back, breaking a block freezes the world until the page is reloaded, the hotbar and inventory icons render wrong, the game crashes at random while walking and no mob was seen. The fastest run on this setup so far: 43 minutes at 86 tokens per second)
+**Score: 35/100 — FAIL** (progression grid; 50/100 PARTIAL on the previous grid) (a no-dependency voxel game, "VoxelCraft", with its own WebGL2 renderer: procedurally textured terrain with biomes, trees, lakes, beaches, flowers, clouds, a day/night cycle, health and air bubbles, drowning and fall damage, a held block and synthesized sounds; but some block faces are offset or missing, collisions randomly snap the player back, breaking a block freezes the world until the page is reloaded, the hotbar and inventory icons render wrong, the game crashes at random while walking and no mob was seen. The fastest run on this setup so far: 43 minutes at 86 tokens per second)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-1/game/) · [Code](game/) · [Model](../../../../models/qwen4-35b-a3b.md)
 
@@ -20,6 +20,20 @@
 **Evaluation limits.** The title screen, loading and rendering were checked in a browser without pointer lock. Movement, collisions, breaking and placing, the hotbar and stability were tested by the user in their own browser.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 6/12 | Previous score × 0.8 |
+| Controls | 6/12 | Previous score × 0.8 |
+| Interactions | 3/12 | Previous score × 0.8 |
+| Content / UI | 4/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 25/40 × min(1, 19/30) | Unchanged |
+| **Total** | **35/100** | 19 + 25 × min(1, 19/30) = 34.8 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

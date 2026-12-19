@@ -36,5 +36,5 @@ UD-Q4_K_M was kept as the closest to the original model. Speeds above are at tem
 
 | Benchmark | Run | Score | Notes |
 |---|---|---|---|
-| Minecraft | 1 | 11/100 FAIL | [notes](../benchmarks/minecraft/gemma4-26b-a4b/run-1/notes.md) |
-| Minecraft | 2 | 16/100 FAIL | [notes](../benchmarks/minecraft/gemma4-26b-a4b/run-2/notes.md) |
+| Minecraft | 1 | 10/100 FAIL (progression grid; was 11) | [notes](../benchmarks/minecraft/gemma4-26b-a4b/run-1/notes.md) |
+| Minecraft | 2 | 13/100 FAIL (progression grid; was 16) | [notes](../benchmarks/minecraft/gemma4-26b-a4b/run-2/notes.md) |

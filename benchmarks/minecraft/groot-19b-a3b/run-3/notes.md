@@ -1,6 +1,6 @@
 # Minecraft — Groot 19B-A3B (i1-Q6_K) — run 3
 
-**Score: 2/100 — FAIL** (only a sky whose color follows a day/night cycle, and a help panel: the terrain is meshed but never drawn, because of a plain `THREE.Camera`, base `THREE.Material` and raw arrays passed to `setAttribute`, none of which throws an error; the best testing of the 3 runs, with an on-page error box read through the browser, but still no screenshot)
+**Score: 2/100 — FAIL** (progression grid; 2/100 FAIL on the previous grid) (only a sky whose color follows a day/night cycle, and a help panel: the terrain is meshed but never drawn, because of a plain `THREE.Camera`, base `THREE.Material` and raw arrays passed to `setAttribute`, none of which throws an error; the best testing of the 3 runs, with an on-page error box read through the browser, but still no screenshot)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-3/game/) · [Code](game/) · [Model](../../../../models/groot-19b-a3b.md) · [Run 1](../run-1/notes.md) · [Run 2](../run-2/notes.md)
 
@@ -24,6 +24,20 @@ A first attempt of this run also removed opencode's `execute` tool, to force dir
 Publishing change: the README's launch instructions contained the local path of the run folder, replaced by `<game folder>` (no other change to the game).
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 0/12 | Previous score × 0.8 |
+| Controls | 0/12 | Previous score × 0.8 |
+| Interactions | 0/12 | Previous score × 0.8 |
+| Content / UI | 1/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 19/40 × min(1, 1/30) | Unchanged |
+| **Total** | **2/100** | 1 + 19 × min(1, 1/30) = 1.6 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

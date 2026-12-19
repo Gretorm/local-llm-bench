@@ -1,6 +1,6 @@
 # Minecraft — Qwen3.8 27B (UD-IQ3_XXS) — run 1
 
-**Score: 68/100 — PARTIAL** (playable textured sandbox, no survival content: no inventory, crafting or mobs; broken blocks stay drawn, sprint broken)
+**Score: 56/100 — PARTIAL** (progression grid; 68/100 PARTIAL on the previous grid) (playable textured sandbox, no survival content: no inventory, crafting or mobs; broken blocks stay drawn, sprint broken)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen3.8-27b/run-1/game/) · [Code](game/) · [Model](../../../../models/qwen3.8-27b.md)
 
@@ -17,6 +17,20 @@
 The model ran text-only (no vision projector loaded): it could not view its own screenshots.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 7/12 | Previous score × 0.8 |
+| Controls | 9/12 | Previous score × 0.8 |
+| Interactions | 6/12 | Previous score × 0.8 |
+| Content / UI | 4/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 35/40 × min(1, 26/30) | Unchanged |
+| **Total** | **56/100** | 26 + 35 × min(1, 26/30) = 56.3 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

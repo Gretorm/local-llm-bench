@@ -1,6 +1,6 @@
 # Minecraft — Qwen4 35B-A3B (UD-Q6_K_XL) — run 7
 
-**Score: 62/100 — PARTIAL** (provisional; "Voxelcraft", a creative sandbox on three.js with hearts and fall damage: correct movement and collisions, mining with cracks, held block. But water cannot be left without flying, every block icon shows the same grass block, and textures are rotated on two sides of each block. No crafting, mob or real biome)
+**Score: 45/100 — PARTIAL** (progression grid; 62/100 PARTIAL on the previous grid) (provisional; "Voxelcraft", a creative sandbox on three.js with hearts and fall damage: correct movement and collisions, mining with cracks, held block. But water cannot be left without flying, every block icon shows the same grass block, and textures are rotated on two sides of each block. No crafting, mob or real biome)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-7/game/) · [Code](game/) · [Model](../../../../models/qwen4-35b-a3b.md)
 
@@ -22,6 +22,20 @@
 **Tips to play.** Press F to fly: it is the only way out of the water. In the inventory (E), read the block names: the icons are all the same.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 6/12 | Previous score × 0.8 |
+| Controls | 6/12 | Previous score × 0.8 |
+| Interactions | 7/12 | Previous score × 0.8 |
+| Content / UI | 3/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 32/40 × min(1, 22/30) | Unchanged |
+| **Total** | **45/100** | 22 + 32 × min(1, 22/30) = 45.5 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

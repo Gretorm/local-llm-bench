@@ -5,7 +5,7 @@
   "quant": "UD-Q6_K_XL",
   "run": 7,
   "agent": "opencode 2.1.2",
-  "score": 62,
+  "score": 45,
   "verdict": "PARTIAL",
   "duration_min": 59,
   "context": 131072,

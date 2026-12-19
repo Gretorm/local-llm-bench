@@ -1,6 +1,6 @@
 # Minecraft — Groot 19B-A3B (i1-Q4_K_M) — run 1
 
-**Score: 2/100 — FAIL** (only the sky is drawn: the world meshes are built with a `THREE.BufferGeometry(positions, counts)` call that three.js does not have, so the geometries stay empty; a 200-line single file with terrain, WASD and mouse look; it tested the page in the browser but never looked at a screenshot, declared it "verified playable" and stopped after 4 minutes)
+**Score: 2/100 — FAIL** (progression grid; 2/100 FAIL on the previous grid) (only the sky is drawn: the world meshes are built with a `THREE.BufferGeometry(positions, counts)` call that three.js does not have, so the geometries stay empty; a 200-line single file with terrain, WASD and mouse look; it tested the page in the browser but never looked at a screenshot, declared it "verified playable" and stopped after 4 minutes)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-1/game/) · [Code](game/) · [Model](../../../../models/groot-19b-a3b.md) · [Run 2](../run-2/notes.md) · [Run 3](../run-3/notes.md)
 
@@ -19,6 +19,20 @@ The model ran with vision: browser screenshots would have been sent to it as ima
 opencode 2.x exposes MCP tools through "Code Mode": the model calls the browser from small JavaScript snippets passed to an `execute` tool, after searching a tool catalog. Earlier runs on this leaderboard used opencode 1.19.0, where the browser tools are called directly.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 0/12 | Previous score × 0.8 |
+| Controls | 0/12 | Previous score × 0.8 |
+| Interactions | 0/12 | Previous score × 0.8 |
+| Content / UI | 1/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 18/40 × min(1, 1/30) | Unchanged |
+| **Total** | **2/100** | 1 + 18 × min(1, 1/30) = 1.6 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

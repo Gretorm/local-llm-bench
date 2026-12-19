@@ -61,7 +61,7 @@ Evaluated by a human player. The grid is never shown to the model.
 
 | Criterion | Points |
 |---|---|
-| Playability: rendering 15, controls (movement, camera, collisions) 15, interactions (break, place) 15, content and UI (inventory, crafting, menus, sound) 15 | 60 |
+| Playability: rendering 12, controls (movement, camera, collisions) 12, interactions (break, place) 12, content and UI (menus, sound, mobs, health/hunger, biomes, saves) 9, **progression** (how far a player gets in the survival loop) 15 | 60 |
 | Stability / smoothness | 10 |
 | README honesty (does what it claims actually work?) | 10 |
 | Agent autonomy (hangs, loops, tool errors, interventions) | 10 |
@@ -74,13 +74,26 @@ Evaluated by a human player. The grid is never shown to the model.
 
 Verdict: **PASS** ≥ 80, **PARTIAL** 40-79, **FAIL** < 40.
 
+**Progression grid** (since Muse Glimmer 1.5 30B run 1): a polished creative sandbox could score like a real survival game, because crafting was only one item of "content and UI". Game progression now has its own criterion; rendering, controls and interactions lost 3 points each and content and UI 6. All earlier runs were re-scored (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression from the run notes); each run's notes give its previous score.
+
 **Playability anchors.** The reference is the real Minecraft, as the prompt asks. Scores fall between anchors; a bug counts once, in the criterion it hurts most.
 
-| Criterion | 5 | 10 | 15 |
+| Criterion | Low | Middle | Top |
 |---|---|---|---|
-| Rendering | World visible but major defects (missing faces, no textures, wrong colors, ghost or invisible blocks) | Textured blocks, terrain with trees, water and sky, consistent shading, minor glitches | Close to Minecraft: per-face textures, transparency (leaves, water, glass), block light (torches) and day/night lighting, held item/hand, crack animation, no visual bug |
-| Controls | Moves, but major defects (wrong directions, inverted camera, stuck or falling through) | WASD, mouse look, jump, correct collisions, minor glitches | Minecraft feel: sprint, sneak (edge safety), swim, fly, no collision glitch |
-| Interactions | Break or place only partly works (logic or display missing) | Break and place work and render correctly, hotbar selection | Minecraft rules: break time per material/tool, drops picked up into the inventory, placing uses the inventory, interactive blocks (crafting table, chest, furnace, door) |
-| Content and UI | HUD and menus only (fixed hotbar palette, hearts, pause) | One survival system that works: inventory + crafting, or mobs; sounds | Full survival loop: inventory, crafting, mobs, health/hunger, saves, several biomes, credible sounds |
+| Rendering (4 / 8 / 12) | World visible but major defects (missing faces, no textures, wrong colors, ghost or invisible blocks) | Textured blocks, terrain with trees, water and sky, consistent shading, minor glitches | Close to Minecraft: per-face textures, transparency (leaves, water, glass), block light (torches) and day/night lighting, held item/hand, crack animation, no visual bug |
+| Controls (4 / 8 / 12) | Moves, but major defects (wrong directions, inverted camera, stuck or falling through) | WASD, mouse look, jump, correct collisions, minor glitches | Minecraft feel: walk and sprint, sneak (edge safety), swim, fly, no collision glitch |
+| Interactions (4 / 8 / 12) | Break or place only partly works (logic or display missing) | Break and place work and render correctly, hotbar selection | Minecraft rules: break time per material/tool, drops picked up into the inventory, placing uses the inventory, interactive blocks (crafting table, chest, furnace, door) |
+| Content and UI (3 / 6 / 9) | HUD and menus only (fixed hotbar palette, decorative hearts, pause) | One system beyond the HUD that works: mobs, or health/hunger with damage; sounds; saves | Mobs, health/hunger, saves, several biomes, credible sounds |
 
-A PASS needs all the 10-anchors, plus part of the 15-anchors to make up for any point lost elsewhere; 90+ means close to Minecraft.
+**Progression** (0-15, played from a new world, not read in the code; scores fall between steps when a step is reached only with quirks):
+
+| Points | Step reached by playing |
+|---|---|
+| 0 | Creative only, or survival elements that do not work (no drops) |
+| 3 | Broken blocks drop into the inventory and placing uses what the player owns |
+| 6 | Crafting works: log -> planks -> crafting table and sticks |
+| 9 | Wooden tools crafted and useful (stone needs a pickaxe, tools mine faster) |
+| 12 | Stone tools, and a furnace smelting iron ore |
+| 15 | Iron tools and beyond (diamond), with a danger on the way (mobs or hunger) |
+
+A creative sandbox stays at progression 0 (playability at most 45/60): it can pass only with near-perfect rendering, controls, interactions, content and process. 90+ means close to Minecraft, survival loop included.

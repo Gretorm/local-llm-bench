@@ -1,6 +1,6 @@
 # Minecraft — Flint 40B-A2.5B (UD-Q4_K_XL) — run 1
 
-**Score: 28/100 — FAIL** (a no-build voxel game with mouse look, block breaking, a 9-slot hotbar, synthesized sounds and a day/night sky; but the terrain has a 32-block cliff at x = 0 and the player spawns inside it, stuck until they break the blocks around them; only the few chunks around the spawn are ever drawn (the player walks on invisible ground beyond), the ground is one washed-out pink texture, placing does nothing and strafing is inverted; the README claims a playable game with water, trees, snow and chunk loading)
+**Score: 20/100 — FAIL** (progression grid; 28/100 FAIL on the previous grid) (a no-build voxel game with mouse look, block breaking, a 9-slot hotbar, synthesized sounds and a day/night sky; but the terrain has a 32-block cliff at x = 0 and the player spawns inside it, stuck until they break the blocks around them; only the few chunks around the spawn are ever drawn (the player walks on invisible ground beyond), the ground is one washed-out pink texture, placing does nothing and strafing is inverted; the README claims a playable game with water, trees, snow and chunk loading)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/flint-40b-a2.5b/run-1/game/) · [Code](game/) · [Model](../../../../models/flint-40b-a2.5b.md)
 
@@ -21,6 +21,20 @@
 **Publishing change:** the game's README had this machine's folder path in its launch command; it is replaced by `<game folder>`. The game itself is the agent's output, untouched.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 2/12 | Previous score × 0.8 |
+| Controls | 3/12 | Previous score × 0.8 |
+| Interactions | 4/12 | Previous score × 0.8 |
+| Content / UI | 3/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 20/40 × min(1, 12/30) | Unchanged |
+| **Total** | **20/100** | 12 + 20 × min(1, 12/30) = 20.0 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

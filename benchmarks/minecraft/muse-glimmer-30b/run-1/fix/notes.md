@@ -1,6 +1,6 @@
 # Minecraft — Muse Glimmer 30B (UD-IQ3_M) — run 1, fix phase
 
-**Score: 18/100 — FAIL**, scored separately: the [first try](../notes.md) (0/100) stays the official score. The game now loads (textured terrain with trees and a text hotbar), but it runs at 1-2 FPS, the player falls through the ground and the camera spawns inside a block. The fatal syntax error was removed by chance while rewriting a function, never identified.
+**Score: 14/100 — FAIL** (progression grid; 18/100 FAIL on the previous grid), scored separately: the [first try](../notes.md) (0/100) stays the official score. The game now loads (textured terrain with trees and a text hotbar), but it runs at 1-2 FPS, the player falls through the ground and the camera spawns inside a block. The fatal syntax error was removed by chance while rewriting a function, never identified.
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/muse-glimmer-30b/run-1/fix/game/) · [Code](game/) · [Model](../../../../../models/muse-glimmer-30b.md)
 
@@ -21,6 +21,20 @@ The fix phase measures whether a model can find and fix its own bugs without hin
 Published copy: the game is untouched except for one line of its README, where the model wrote the absolute path of its folder on the test machine; it is replaced by `<game folder>` for privacy.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 3/12 | Previous score × 0.8 |
+| Controls | 2/12 | Previous score × 0.8 |
+| Interactions | 2/12 | Previous score × 0.8 |
+| Content / UI | 2/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 18/40 × min(1, 9/30) | Unchanged |
+| **Total** | **14/100** | 9 + 18 × min(1, 9/30) = 14.4 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

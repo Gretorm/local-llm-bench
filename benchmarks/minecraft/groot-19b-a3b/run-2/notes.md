@@ -1,6 +1,6 @@
 # Minecraft — Groot 19B-A3B (i1-Q4_K_M) — run 2
 
-**Score: 0/100 — FAIL** (the page stays on "Loading world...": the game's start-up function throws on `THREE.Side.DoubleSide`, which does not exist, before the first frame; behind it, the same three.js errors as run 1; the agent saw one console error left in its last browser check and stopped anyway after 3 minutes)
+**Score: 0/100 — FAIL** (progression grid; 0/100 FAIL on the previous grid) (the page stays on "Loading world...": the game's start-up function throws on `THREE.Side.DoubleSide`, which does not exist, before the first frame; behind it, the same three.js errors as run 1; the agent saw one console error left in its last browser check and stopped anyway after 3 minutes)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/groot-19b-a3b/run-2/game/) · [Code](game/) · [Model](../../../../models/groot-19b-a3b.md) · [Run 1](../run-1/notes.md) · [Run 3](../run-3/notes.md)
 
@@ -20,6 +20,20 @@ Changes from [run 1](../run-1/notes.md), to see whether a different setup helps 
 - opencode's Code Mode turned off for the MCP servers (`"codemode": false`), so the whole browser tool list, screenshot included, is shown to the model. It still called the browser through `execute` and never took a screenshot.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 0/12 | Previous score × 0.8 |
+| Controls | 0/12 | Previous score × 0.8 |
+| Interactions | 0/12 | Previous score × 0.8 |
+| Content / UI | 0/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 13/40 × min(1, 0/30) | Unchanged |
+| **Total** | **0/100** | 0 + 13 × min(1, 0/30) = 0.0 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

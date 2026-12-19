@@ -39,8 +39,8 @@ i1-Q4_K_M is the biggest quant that fits entirely in VRAM with the benchmark's c
 
 | Benchmark | Run | Score | Notes |
 |---|---|---|---|
-| Minecraft | 1 | 2/100 FAIL | [notes](../benchmarks/minecraft/groot-19b-a3b/run-1/notes.md) |
-| Minecraft | 2 | 0/100 FAIL | [notes](../benchmarks/minecraft/groot-19b-a3b/run-2/notes.md) |
-| Minecraft | 3 | 2/100 FAIL | [notes](../benchmarks/minecraft/groot-19b-a3b/run-3/notes.md) |
+| Minecraft | 1 | 2/100 FAIL (progression grid; was 2) | [notes](../benchmarks/minecraft/groot-19b-a3b/run-1/notes.md) |
+| Minecraft | 2 | 0/100 FAIL (progression grid; was 0) | [notes](../benchmarks/minecraft/groot-19b-a3b/run-2/notes.md) |
+| Minecraft | 3 | 2/100 FAIL (progression grid; was 2) | [notes](../benchmarks/minecraft/groot-19b-a3b/run-3/notes.md) |
 
 All three runs fail the same way: a small plan (200-700 lines), three.js calls that do not exist or draw nothing, and a check that stops at "no console error". In every run it opened its own game with the browser tool, but it never took a screenshot.

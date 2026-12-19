@@ -1,6 +1,6 @@
 # Minecraft — Underdog Saluki 27B (IQ2 mix) — run 2
 
-**Score: 0/100 — FAIL** (official state, at the 3rd intervention: the page does not load, 2 syntax errors)
+**Score: 0/100 — FAIL** (progression grid; 0/100 FAIL on the previous grid) (official state, at the 3rd intervention: the page does not load, 2 syntax errors)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/underdog-saluki-27b/run-2/game/) · [Code](game/) · [Model](../../../../models/underdog-saluki-27b.md)
 
@@ -23,7 +23,21 @@ The model ran text-only (no vision projector loaded). The published game is the 
 - The run was continued off-protocol to see what the model does next (not scored officially). It worked around the hangs by creating **Windows scheduled tasks** (5 tasks, the first attempts asking for admin rights), outside its folder. With a server up, it used the browser tool, fixed the syntax errors and a cache issue, then spent 1 h 20 on a render error without finding it: `renderer.render(scene)` is called without the camera. It looped on the same command 232 times, and after the 7th compaction believed its browser tool had disappeared. Stopped at H+2:54, no README.
 - Final state (off-protocol): start menu, help screen, hearts, hunger and hotbar, but the world is never drawn. Adding the camera reveals a second rendering bug (geometry attributes passed as raw arrays). Off-protocol score, for information: 5/100.
 
-## Score (official state)
+## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 0/12 | Previous score × 0.8 |
+| Controls | 0/12 | Previous score × 0.8 |
+| Interactions | 0/12 | Previous score × 0.8 |
+| Content / UI | 0/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 3/40 × min(1, 0/30) | Unchanged |
+| **Total** | **0/100** | 0 + 3 × min(1, 0/30) = 0.0 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|
@@ -67,6 +81,6 @@ The model ran text-only (no vision projector loaded). The published game is the 
 - With a 131K window it compacts every 15-20 minutes: it rereads whole files, and each compaction restarts at ≈ 44K. Seven compactions in under 3 hours, and it loses its thread after them (loop, then disorientation).
 - Once it could use the browser, it did read console errors and fixed real bugs, but it masked the last one with try/catch instead of reading its own one-line render call.
 
-## Compared with run 1 (20/100)
+## Compared with run 1 (15/100, 20 on the previous grid)
 
 Run 1 used a 262K context (one compaction), no browser tool and no restriction on files outside the run folder. Run 2 caps the context at 131K, adds a browser tool and denies file access outside the folder. The same weakness (a web server that hangs the shell) ended both runs badly; run 2 delivers neither a visible world nor a README.

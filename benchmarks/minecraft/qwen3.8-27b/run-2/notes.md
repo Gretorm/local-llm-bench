@@ -1,6 +1,6 @@
 # Minecraft — Qwen3.8 27B (UD-IQ3_XXS) — run 2
 
-**Score: 46/100 — PARTIAL** (trivial blocker rule: 61 once a one-line bug is fixed, × 0.75; strict score 14/100). As delivered by the model, the mouse is never captured: in its last 3 minutes the agent wrapped `requestPointerLock()` in a helper `lockPointer()` that calls itself, an infinite recursion hidden by a `try/catch`. Once that line is fixed: a textured world with menus, world saves, survival and creative modes, break and place with drops into the hotbar; but jumping never works, tree blocks show the TNT texture, dug holes render black, and there is no crafting and no mobs.
+**Score: 39/100 — FAIL** (progression grid; 46/100 PARTIAL on the previous grid) (trivial blocker rule: 61 once a one-line bug is fixed, × 0.75; strict score 14/100). As delivered by the model, the mouse is never captured: in its last 3 minutes the agent wrapped `requestPointerLock()` in a helper `lockPointer()` that calls itself, an infinite recursion hidden by a `try/catch`. Once that line is fixed: a textured world with menus, world saves, survival and creative modes, break and place with drops into the hotbar; but jumping never works, tree blocks show the TNT texture, dug holes render black, and there is no crafting and no mobs.
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen3.8-27b/run-2/game/) · [Code](game/) · [Model](../../../../models/qwen3.8-27b.md) · [Run 1](../run-1/notes.md)
 
@@ -21,6 +21,20 @@ Speed: 27-29 tok/s in the first hour, then lower as the context grew. In the las
 Published copy: the model's code with that one line fixed (`js/main.js`, inside `lockPointer()`: `var p = lockPointer();` → `var p = canvas.requestPointerLock();`), so the game can be played; nothing else is changed.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 5/12 | Previous score × 0.8 |
+| Controls | 4/12 | Previous score × 0.8 |
+| Interactions | 8/12 | Previous score × 0.8 |
+| Content / UI | 5/9 | Previous content without crafting |
+| Progression | 3/15 | Broken blocks drop into the hotbar and placing uses them up; no crafting |
+| Other criteria | 33/40 × min(1, 25/30) | Unchanged |
+| **Total** | **39/100** | 25 + 33 × min(1, 25/30) = 52.5 × 0.75 (trivial blocker rule) |
+
+## Score on the previous grid
 
 The game as delivered scores 14/100: the menus work and the spawn view of a textured world is drawn, but nothing else can be used without the mouse being captured (playability 8/60: rendering 4, controls 0, interactions 0, content 4; other criteria 24/40 × 8/30). Under the [trivial blocker rule](../../../../PROTOCOL.md) the game is scored after a one-line fix, the one included in the published copy (`js/main.js`, inside `lockPointer()`: `var p = lockPointer();` → `var p = canvas.requestPointerLock();`), then × 0.75:
 

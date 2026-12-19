@@ -36,4 +36,4 @@ Q4_K_M was kept as the biggest quant measured, well above the 30 tok/s target at
 
 | Benchmark | Run | Score | Notes |
 |---|---|---|---|
-| Minecraft | 1 | 3/100 FAIL | [notes](../benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/notes.md) |
+| Minecraft | 1 | 2/100 FAIL (progression grid; was 3) | [notes](../benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/notes.md) |

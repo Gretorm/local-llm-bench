@@ -1,6 +1,6 @@
 # Minecraft — MiniCPM-V 4.7 35B-A3B (Q4_K_M) — run 1
 
-**Score: 3/100 — FAIL** (an empty sky-blue screen with a hotbar: every block is placed at NaN and the player update is never called, so nothing is drawn and nothing moves; stopped after 8 minutes without ever looking at its game)
+**Score: 2/100 — FAIL** (progression grid; 3/100 FAIL on the previous grid) (an empty sky-blue screen with a hotbar: every block is placed at NaN and the player update is never called, so nothing is drawn and nothing moves; stopped after 8 minutes without ever looking at its game)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/minicpm-v4.7-35b-a3b/run-1/game/) · [Code](game/) · [Model](../../../../models/minicpm-v4.7-35b-a3b.md)
 
@@ -17,6 +17,20 @@
 The model ran with vision: browser screenshots were sent to it as images. It never took one.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 0/12 | Previous score × 0.8 |
+| Controls | 0/12 | Previous score × 0.8 |
+| Interactions | 0/12 | Previous score × 0.8 |
+| Content / UI | 1/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 16/40 × min(1, 1/30) | Unchanged |
+| **Total** | **2/100** | 1 + 16 × min(1, 1/30) = 1.5 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

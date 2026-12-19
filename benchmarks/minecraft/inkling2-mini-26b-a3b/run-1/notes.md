@@ -1,6 +1,6 @@
 # Minecraft — Inkling 2 Mini 26B-A3B (UD-IQ4_XS) — run 1
 
-**Score: 63/100 — PARTIAL** (a no-build voxel game with procedurally textured terrain, trees, flowers and ores, a sky shader with a day/night cycle, clouds and stars, a 9-block hotbar, placing and breaking, walking, sprinting and jumping with collisions, hearts with fall damage, regeneration, void death and respawn, and synthesized sounds; but there is no inventory, crafting or mobs, breaking is instant, and water is never generated (the terrain always stays above the water level); the README claims an ocean, swimming, hold-to-break animations and R to respawn, which do not work)
+**Score: 49/100 — PARTIAL** (progression grid; 63/100 PARTIAL on the previous grid) (a no-build voxel game with procedurally textured terrain, trees, flowers and ores, a sky shader with a day/night cycle, clouds and stars, a 9-block hotbar, placing and breaking, walking, sprinting and jumping with collisions, hearts with fall damage, regeneration, void death and respawn, and synthesized sounds; but there is no inventory, crafting or mobs, breaking is instant, and water is never generated (the terrain always stays above the water level); the README claims an ocean, swimming, hold-to-break animations and R to respawn, which do not work)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/inkling2-mini-26b-a3b/run-1/game/) · [Code](game/) · [Model](../../../../models/inkling2-mini-26b-a3b.md)
 
@@ -19,6 +19,20 @@
 **Evaluation limits.** Movement, jumping, collisions, placing, breaking, the hotbar, fall damage, death and respawn were tested in a browser without pointer lock (the game has a fallback mode), with keyboard events and the game's own debug hook. Mouse look with pointer lock, the real mouse buttons and smoothness were then checked by the user in their own browser.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 7/12 | Previous score × 0.8 |
+| Controls | 7/12 | Previous score × 0.8 |
+| Interactions | 7/12 | Previous score × 0.8 |
+| Content / UI | 4/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 29/40 × min(1, 25/30) | Unchanged |
+| **Total** | **49/100** | 25 + 29 × min(1, 25/30) = 49.2 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

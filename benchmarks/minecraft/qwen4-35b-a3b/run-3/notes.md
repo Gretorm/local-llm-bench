@@ -1,6 +1,6 @@
 # Minecraft — Qwen4 35B-A3B (UD-IQ4_XS) — run 3
 
-**Score: 73/100 — PARTIAL** (a no-build voxel game, "VoxelCraft", on three.js stored in the folder: survival and creative modes, crafting, a furnace, tools with durability, hunger, zombies, cows and pigs, torch light, day/night, saves and synthesized sounds. Very smooth, with correct movement and collisions, and the first game of this benchmark with real survival mechanics; but a broken block stays drawn on screen, the first spawn in a new survival world is a deadly fall, mobs cannot be hit, part of the inventory is shifted, and the world has no ore, almost no cave and fewer biomes than announced)
+**Score: 73/100 — PARTIAL** (progression grid; 73/100 PARTIAL on the previous grid) (a no-build voxel game, "VoxelCraft", on three.js stored in the folder: survival and creative modes, crafting, a furnace, tools with durability, hunger, zombies, cows and pigs, torch light, day/night, saves and synthesized sounds. Very smooth, with correct movement and collisions, and the first game of this benchmark with real survival mechanics; but a broken block stays drawn on screen, the first spawn in a new survival world is a deadly fall, mobs cannot be hit, part of the inventory is shifted, and the world has no ore, almost no cave and fewer biomes than announced)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-3/game/) · [Code](game/) · [Model](../../../../models/qwen4-35b-a3b.md)
 
@@ -24,6 +24,20 @@
 **Tips to play.** In survival, the first spawn kills the player: click Respawn. Pickaxes do not use the Minecraft recipe: they need 5 pieces of material in a T shape on the crafting table, and no stick.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 7/12 | Previous score × 0.8 |
+| Controls | 10/12 | Previous score × 0.8 |
+| Interactions | 7/12 | Previous score × 0.8 |
+| Content / UI | 6/9 | Hunger, zombies, cows, pigs (cannot be hit), saves, two modes, options, sounds; almost uniform world |
+| Progression | 10/15 | Drops, crafting, tools with durability, stone tools and a furnace; no ore in the world, so no iron; non-Minecraft pickaxe recipe, shifted main inventory, deadly first spawn |
+| Other criteria | 33/40 × min(1, 40/30) | Unchanged |
+| **Total** | **73/100** | 40 + 33 × min(1, 40/30) = 73 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

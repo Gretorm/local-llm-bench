@@ -1,6 +1,6 @@
 # Minecraft — Gemma 4 26B-A4B (UD-Q4_K_M) — run 1
 
-**Score: 11/100 — FAIL** (a 3D camera over a black cubic relief: stopped after 13 minutes without ever testing its game, no collisions, no HUD or survival content)
+**Score: 10/100 — FAIL** (progression grid; 11/100 FAIL on the previous grid) (a 3D camera over a black cubic relief: stopped after 13 minutes without ever testing its game, no collisions, no HUD or survival content)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/gemma4-26b-a4b/run-1/game/) · [Code](game/) · [Model](../../../../models/gemma4-26b-a4b.md)
 
@@ -17,6 +17,20 @@
 The model ran with vision: browser screenshots were sent to it as images. It never took one.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 2/12 | Previous score × 0.8 |
+| Controls | 2/12 | Previous score × 0.8 |
+| Interactions | 1/12 | Previous score × 0.8 |
+| Content / UI | 1/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 19/40 × min(1, 6/30) | Unchanged |
+| **Total** | **10/100** | 6 + 19 × min(1, 6/30) = 9.8 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

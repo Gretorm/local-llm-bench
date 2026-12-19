@@ -37,6 +37,6 @@ Flint has no multi-token prediction head. A third-party DFlash drafter ([incoai/
 
 | Benchmark | Run | Score | Notes |
 |---|---|---|---|
-| Minecraft | 1 | 28/100 FAIL | [notes](../benchmarks/minecraft/flint-40b-a2.5b/run-1/notes.md) |
+| Minecraft | 1 | 20/100 FAIL (progression grid; was 28) | [notes](../benchmarks/minecraft/flint-40b-a2.5b/run-1/notes.md) |
 
 Run 1 produces a well-organized, no-build game and checks it in the browser, but misses that the player spawns stuck in a terrain cliff and that only a few chunks are ever drawn. Two interventions for a web server started in the foreground; one harness failure (an image sent to a text-only model) fixed with a proxy.

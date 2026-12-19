@@ -1,6 +1,6 @@
 # Minecraft — Gemma 4 26B-A4B (UD-Q4_K_M) — run 2
 
-**Score: 16/100 — FAIL** (infinite colored terrain with broken faces, you walk through hills at a fixed height, no break/place although the screen announces it, no README; stopped after 13 minutes without ever opening its game)
+**Score: 13/100 — FAIL** (progression grid; 16/100 FAIL on the previous grid) (infinite colored terrain with broken faces, you walk through hills at a fixed height, no break/place although the screen announces it, no README; stopped after 13 minutes without ever opening its game)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/gemma4-26b-a4b/run-2/play/) · [Code](game/) · [Model](../../../../models/gemma4-26b-a4b.md)
 
@@ -19,6 +19,20 @@ Same configuration as [run 1](../run-1/notes.md): a second sample, since run 1 s
 **About the Play link.** `game/` is the model's folder, untouched (only `node_modules/`, its installed npm dependencies, is left out). Its own build in `game/dist/` references its script with an absolute path (`/assets/...`), so it only runs at the root of a site, not in a GitHub Pages subfolder. `play/` is the model's source built again with the same Vite, with one hosting option, `--base ./` (relative paths): the JavaScript bundle is byte-identical to the model's `game/dist/` build, only the script path in `index.html` differs. Nothing in the game was changed.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 4/12 | Previous score × 0.8 |
+| Controls | 4/12 | Previous score × 0.8 |
+| Interactions | 0/12 | Previous score × 0.8 |
+| Content / UI | 1/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 14/40 × min(1, 9/30) | Unchanged |
+| **Total** | **13/100** | 9 + 14 × min(1, 9/30) = 13.2 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

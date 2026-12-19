@@ -1,6 +1,6 @@
 # Minecraft — Muse Glimmer 30B (UD-IQ3_M) — run 1
 
-**Score: 13/100 — FAIL** (trivial blocker rule: 17 once a one-character typo is fixed, × 0.75; strict score 0/100). As delivered by the model: black screen, a one-character typo, `dy:1:0` instead of `dy?1:0`, in unused meshing code is a syntax error, so the game's only script never runs; stopped after 11 minutes without ever looking at its game. Once fixed: textured hills and trees, but 1-2 FPS, no collision, the player falls through the ground.
+**Score: 10/100 — FAIL** (progression grid; 13/100 FAIL on the previous grid) (trivial blocker rule: 17 once a one-character typo is fixed, × 0.75; strict score 0/100). As delivered by the model: black screen, a one-character typo, `dy:1:0` instead of `dy?1:0`, in unused meshing code is a syntax error, so the game's only script never runs; stopped after 11 minutes without ever looking at its game. Once fixed: textured hills and trees, but 1-2 FPS, no collision, the player falls through the ground.
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/muse-glimmer-30b/run-1/game/) · [Code](game/) · [Model](../../../../models/muse-glimmer-30b.md) · [Fix phase](fix/notes.md) (scored separately: 18/100)
 
@@ -19,6 +19,20 @@ The model ran with vision: browser screenshots were sent to it as images. It nev
 Published copy: the model's game with the one-character typo fixed (`index.html` line 198: `dy:1:0` → `dy?1:0`, trivial blocker rule), so the page loads; and one line of its README, where the model wrote the absolute path of its folder on the test machine, is replaced by `<game folder>` for privacy. Nothing else is changed.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 3/12 | Previous score × 0.8 |
+| Controls | 2/12 | Previous score × 0.8 |
+| Interactions | 2/12 | Previous score × 0.8 |
+| Content / UI | 2/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 16/40 × min(1, 9/30) | Unchanged |
+| **Total** | **10/100** | 9 + 16 × min(1, 9/30) = 13.8 × 0.75 (trivial blocker rule) |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Minecraft — Nemotron 3.5 Lightning 30B-A3B (Q5_K_S) — run 2
 
-**Score: 14/100 — FAIL** (a lit 64×64 block world with trees, fog and a 3-slot hotbar, but the grass is gray, the ground has holes to the sky, the camera and movement are inverted and erratic, there is no jump or gravity (the player walks off the map without falling), the mouse is not captured, and breaking and placing do nothing; the README claims all of it works, plus a day/night cycle that does not exist)
+**Score: 10/100 — FAIL** (progression grid; 14/100 FAIL on the previous grid) (a lit 64×64 block world with trees, fog and a 3-slot hotbar, but the grass is gray, the ground has holes to the sky, the camera and movement are inverted and erratic, there is no jump or gravity (the player walks off the map without falling), the mouse is not captured, and breaking and placing do nothing; the README claims all of it works, plus a day/night cycle that does not exist)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-2/game/) · [Code](game/) · [Model](../../../../models/nemotron3.5-lightning-30b-a3b.md) · [Run 1](../run-1/notes.md)
 
@@ -21,6 +21,20 @@ A first attempt of this run was restarted before the agent did anything: the age
 No publishing change: the game is the agent's output, untouched.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 3/12 | Previous score × 0.8 |
+| Controls | 2/12 | Previous score × 0.8 |
+| Interactions | 0/12 | Previous score × 0.8 |
+| Content / UI | 1/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 18/40 × min(1, 6/30) | Unchanged |
+| **Total** | **10/100** | 6 + 18 × min(1, 6/30) = 9.6 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

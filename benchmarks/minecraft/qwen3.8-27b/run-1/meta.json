@@ -5,7 +5,7 @@
   "quant": "UD-IQ3_XXS",
   "run": 1,
   "agent": "opencode 1.19.0",
-  "score": 68,
+  "score": 56,
   "verdict": "PARTIAL",
   "duration_min": 207,
   "context": 131072,

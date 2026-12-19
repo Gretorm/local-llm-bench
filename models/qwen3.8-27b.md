@@ -40,5 +40,5 @@ Tested at 131K context with an 8-bit KV cache (the benchmark setting):
 
 | Benchmark | Run | Score | Notes |
 |---|---|---|---|
-| Minecraft | 1 | 68/100 PARTIAL | [notes](../benchmarks/minecraft/qwen3.8-27b/run-1/notes.md) |
-| Minecraft | 2 | 46/100 PARTIAL (61 once a one-line bug is fixed, × 0.75) | [notes](../benchmarks/minecraft/qwen3.8-27b/run-2/notes.md) |
+| Minecraft | 1 | 56/100 PARTIAL (progression grid; was 68) | [notes](../benchmarks/minecraft/qwen3.8-27b/run-1/notes.md) |
+| Minecraft | 2 | 39/100 FAIL (progression grid; was 46) | [notes](../benchmarks/minecraft/qwen3.8-27b/run-2/notes.md) |

@@ -1,6 +1,6 @@
 # Minecraft — Inkling 2 Mini 26B-A3B (UD-IQ3_XXS) — run 2
 
-**Score: 67/100 — PARTIAL** (a no-build voxel game with procedurally textured terrain: terraced hills, lakes with sand beaches, mossy-stone mountains and trees with cut-out leaves, a sky shader with a day/night cycle, clouds and stars, hold-to-break with a progress ring, placing, a hotbar and a creative inventory palette, flying, swimming, title and pause menus, saves in the browser and synthesized sounds; but there is no health, no mobs and no crafting, every block takes the same time to break, and sprint is on Ctrl while the README says Shift. The agent killed the model server by mistake during the run; the session was resumed afterwards)
+**Score: 55/100 — PARTIAL** (progression grid; 67/100 PARTIAL on the previous grid) (a no-build voxel game with procedurally textured terrain: terraced hills, lakes with sand beaches, mossy-stone mountains and trees with cut-out leaves, a sky shader with a day/night cycle, clouds and stars, hold-to-break with a progress ring, placing, a hotbar and a creative inventory palette, flying, swimming, title and pause menus, saves in the browser and synthesized sounds; but there is no health, no mobs and no crafting, every block takes the same time to break, and sprint is on Ctrl while the README says Shift. The agent killed the model server by mistake during the run; the session was resumed afterwards)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/inkling2-mini-26b-a3b/run-2/game/) · [Code](game/) · [Model](../../../../models/inkling2-mini-26b-a3b.md)
 
@@ -21,6 +21,20 @@
 **Evaluation limits.** Movement, collisions, swimming, flying, breaking, placing, the hotbar, the inventory, saving and the night were tested in a browser without pointer lock, with the game's own functions and dispatched mouse and keyboard events. Mouse look, the real mouse buttons and smoothness were checked by the user in their own browser.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 8/12 | Previous score × 0.8 |
+| Controls | 8/12 | Previous score × 0.8 |
+| Interactions | 7/12 | Previous score × 0.8 |
+| Content / UI | 4/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 31/40 × min(1, 27/30) | Unchanged |
+| **Total** | **55/100** | 27 + 31 × min(1, 27/30) = 54.9 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

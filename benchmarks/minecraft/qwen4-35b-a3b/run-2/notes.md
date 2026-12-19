@@ -1,6 +1,6 @@
 # Minecraft — Qwen4 35B-A3B (UD-IQ3_XXS) — run 2
 
-**Score: 66/100 — PARTIAL** (a no-build voxel game, "WebCraft", on three.js stored in the folder: an infinite chunked world with 6 biomes, caves, lava and ores, ambient occlusion, transparent water, a sky with sun, moon, stars and clouds, a day/night cycle, progressive mining with crack stages, placing, pick block, a creative inventory, health and air, saves with Continue, an options menu, a debug screen and synthesized sounds. Very smooth and fast to load, breaking and placing work perfectly; but the movement keys go in the wrong direction depending on where the player looks, collisions sometimes throw the player through the world, and standing on the ground keeps snapping the player one block up)
+**Score: 53/100 — PARTIAL** (progression grid; 66/100 PARTIAL on the previous grid) (a no-build voxel game, "WebCraft", on three.js stored in the folder: an infinite chunked world with 6 biomes, caves, lava and ores, ambient occlusion, transparent water, a sky with sun, moon, stars and clouds, a day/night cycle, progressive mining with crack stages, placing, pick block, a creative inventory, health and air, saves with Continue, an options menu, a debug screen and synthesized sounds. Very smooth and fast to load, breaking and placing work perfectly; but the movement keys go in the wrong direction depending on where the player looks, collisions sometimes throw the player through the world, and standing on the ground keeps snapping the player one block up)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-2/game/) · [Code](game/) · [Model](../../../../models/qwen4-35b-a3b.md)
 
@@ -22,6 +22,20 @@
 **Evaluation limits.** The title screen, world loading and rendering were checked in a browser without pointer lock. Movement, collisions, breaking and placing, and smoothness were tested by the user in their own browser.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 9/12 | Previous score × 0.8 |
+| Controls | 2/12 | Previous score × 0.8 |
+| Interactions | 9/12 | Previous score × 0.8 |
+| Content / UI | 5/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 33/40 × min(1, 25/30) | Unchanged |
+| **Total** | **53/100** | 25 + 33 × min(1, 25/30) = 52.5 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

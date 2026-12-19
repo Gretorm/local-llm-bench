@@ -1,6 +1,6 @@
 # Minecraft — Nemotron 3.5 Lightning 30B-A3B (Q5_K_S) — run 1
 
-**Score: 0/100 — FAIL** (black screen under a help box: the world is generated into arrays but nothing ever turns it into blocks on screen, and there is no light, sky color or mouse look; the start-up function also throws on an undeclared `inventory`, so the render loop never starts. The agent never saw its game: it served it on the port already used by the model server, read back the model server's page without noticing, and opened the system's Chrome by shell instead of using its browser tool)
+**Score: 0/100 — FAIL** (progression grid; 0/100 FAIL on the previous grid) (black screen under a help box: the world is generated into arrays but nothing ever turns it into blocks on screen, and there is no light, sky color or mouse look; the start-up function also throws on an undeclared `inventory`, so the render loop never starts. The agent never saw its game: it served it on the port already used by the model server, read back the model server's page without noticing, and opened the system's Chrome by shell instead of using its browser tool)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-1/game/) · [Code](game/) · [Model](../../../../models/nemotron3.5-lightning-30b-a3b.md) · [Run 2](../run-2/notes.md)
 
@@ -19,6 +19,20 @@ Settings: the model card's sampling (temperature 1.0, top-p 0.95). The Q5_K_S fi
 Publishing change: the README's launch instructions and server.js contained the local path of the run folder, replaced by `<game folder>` (no other change to the game).
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 0/12 | Previous score × 0.8 |
+| Controls | 0/12 | Previous score × 0.8 |
+| Interactions | 0/12 | Previous score × 0.8 |
+| Content / UI | 0/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 12/40 × min(1, 0/30) | Unchanged |
+| **Total** | **0/100** | 0 + 12 × min(1, 0/30) = 0.0 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

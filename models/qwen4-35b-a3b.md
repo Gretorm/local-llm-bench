@@ -112,13 +112,13 @@ Goal: the most precise quant at 30 tok/s or more. Unsloth's KLD figures: 0.053 f
 
 | Benchmark | Run | Score | Notes |
 |---|---|---|---|
-| Minecraft | 1 | 50/100 PARTIAL | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-1/notes.md) |
-| Minecraft | 2 | 66/100 PARTIAL | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-2/notes.md) |
-| Minecraft | 3 | 73/100 PARTIAL | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-3/notes.md) |
-| Minecraft | 4 | 66/100 PARTIAL | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-4/notes.md) |
-| Minecraft | 5 | 65/100 PARTIAL | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-5/notes.md) |
-| Minecraft | 6 | 60/100 PARTIAL (provisional) | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-6/notes.md) |
-| Minecraft | 7 | 62/100 PARTIAL (provisional) | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-7/notes.md) |
+| Minecraft | 1 | 35/100 FAIL (progression grid; was 50) | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-1/notes.md) |
+| Minecraft | 2 | 53/100 PARTIAL (progression grid; was 66) | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-2/notes.md) |
+| Minecraft | 3 | 73/100 PARTIAL (progression grid; was 73) | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-3/notes.md) |
+| Minecraft | 4 | 69/100 PARTIAL (progression grid; was 66) | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-4/notes.md) |
+| Minecraft | 5 | 50/100 PARTIAL (progression grid; was 65) | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-5/notes.md) |
+| Minecraft | 6 | 45/100 PARTIAL (progression grid; was 60) | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-6/notes.md) |
+| Minecraft | 7 | 45/100 PARTIAL (progression grid; was 62) | [notes](../benchmarks/minecraft/qwen4-35b-a3b/run-7/notes.md) |
 
 Run 1, with the 2-bit quant, (86 tok/s, 43 minutes, no intervention) builds a no-dependency game with its own WebGL2 renderer, biomes, water, day/night, health and sounds. It tests its game in the browser tool and fixes a blank renderer, but never plays it: breaking a block freezes the world, collisions snap the player back and the game crashes at random.
 

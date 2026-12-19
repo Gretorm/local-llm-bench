@@ -1,6 +1,6 @@
 # Minecraft — Underdog Saluki 27B (IQ2 mix) — run 1
 
-**Score: 20/100 — FAIL** (playable but heavily broken: rendering, rotated controls, no breaking or placing)
+**Score: 15/100 — FAIL** (progression grid; 20/100 FAIL on the previous grid) (playable but heavily broken: rendering, rotated controls, no breaking or placing)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/underdog-saluki-27b/run-1/game/) · [Code](game/) · [Model](../../../../models/underdog-saluki-27b.md)
 
@@ -15,6 +15,20 @@
 | Human interventions | 2 (firewall prompt accepted; hung process killed) |
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 2/12 | Previous score × 0.8 |
+| Controls | 5/12 | Previous score × 0.8 |
+| Interactions | 0/12 | Previous score × 0.8 |
+| Content / UI | 3/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 16/40 × min(1, 10/30) | Unchanged |
+| **Total** | **15/100** | 10 + 16 × min(1, 10/30) = 15.3 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

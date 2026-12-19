@@ -1,6 +1,6 @@
 # Minecraft — Qwen4 35B-A3B (GSQ-RCO-IQ3_XXS, Strata) — run 4
 
-**Score: 66/100 — PARTIAL** (a voxel game, "WebCraft", with its own WebGL renderer and no library at all: mining with tools and durability, a good inventory and crafting system, hunger, ores, large caves, 6 biomes, day/night, saves and synthesized sounds. Movement and collisions are correct; but the mouse is inverted up/down, animals and zombies are invisible, the plants show the whole texture sheet, and the ground around the start point is not drawn)
+**Score: 69/100 — PARTIAL** (progression grid; 66/100 PARTIAL on the previous grid) (a voxel game, "WebCraft", with its own WebGL renderer and no library at all: mining with tools and durability, a good inventory and crafting system, hunger, ores, large caves, 6 biomes, day/night, saves and synthesized sounds. Movement and collisions are correct; but the mouse is inverted up/down, animals and zombies are invisible, the plants show the whole texture sheet, and the ground around the start point is not drawn)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-4/game/) · [Code](game/) · [Model](../../../../models/qwen4-35b-a3b.md)
 
@@ -24,6 +24,20 @@
 **Tips to play.** Move the mouse down to look up. If you can see through the ground at the start, break a block there: that part of the terrain appears. At night, zombies can kill you without being seen.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 6/12 | Previous score × 0.8 |
+| Controls | 6/12 | Previous score × 0.8 |
+| Interactions | 9/12 | Previous score × 0.8 |
+| Content / UI | 6/9 | Hunger, ores, caves, biomes, saves, sounds, debug screen; mobs invisible |
+| Progression | 10/15 | Log, planks, crafting table, sticks and a wooden pickaxe crafted by playing; stone needs a pickaxe, four tool tiers, ores; no furnace, so no iron ingot |
+| Other criteria | 32/40 × min(1, 37/30) | Unchanged |
+| **Total** | **69/100** | 37 + 32 × min(1, 37/30) = 69 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Minecraft — Qwen4 35B-A3B (GSQ-RCO-IQ3_XXS, Strata) — run 5
 
-**Score: 65/100 — PARTIAL** (a creative sandbox, "MineJS", built on three.js in 20 minutes: 27 blocks, flying, day/night, caves, ores, sounds and saves, with clean rendering and correct movement. But a player who enters water cannot get out without flying, only one of the 4 announced biomes exists, the aimed block is sometimes the wrong one, and there is no survival, crafting or mob)
+**Score: 50/100 — PARTIAL** (progression grid; 65/100 PARTIAL on the previous grid) (a creative sandbox, "MineJS", built on three.js in 20 minutes: 27 blocks, flying, day/night, caves, ores, sounds and saves, with clean rendering and correct movement. But a player who enters water cannot get out without flying, only one of the 4 announced biomes exists, the aimed block is sometimes the wrong one, and there is no survival, crafting or mob)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-5/game/) · [Code](game/) · [Model](../../../../models/qwen4-35b-a3b.md)
 
@@ -22,6 +22,20 @@
 **Tips to play.** Press F to fly: it is the simple way out of the water.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 8/12 | Previous score × 0.8 |
+| Controls | 6/12 | Previous score × 0.8 |
+| Interactions | 6/12 | Previous score × 0.8 |
+| Content / UI | 4/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 33/40 × min(1, 24/30) | Unchanged |
+| **Total** | **50/100** | 24 + 33 × min(1, 24/30) = 50.4 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|

@@ -39,7 +39,7 @@ Q5_K_S is the most precise quant that keeps a usable speed (above 30 tok/s with 
 
 | Benchmark | Run | Score | Notes |
 |---|---|---|---|
-| Minecraft | 1 | 0/100 FAIL | [notes](../benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-1/notes.md) |
-| Minecraft | 2 | 14/100 FAIL | [notes](../benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-2/notes.md) |
+| Minecraft | 1 | 0/100 FAIL (progression grid; was 0) | [notes](../benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-1/notes.md) |
+| Minecraft | 2 | 10/100 FAIL (progression grid; was 14) | [notes](../benchmarks/minecraft/nemotron3.5-lightning-30b-a3b/run-2/notes.md) |
 
 Both runs produce a single small HTML file and never check it: the agent ignores its browser tool, opens the system's browsers by shell commands it cannot see, and reports a playable game. Run 2 draws a world, but its movement, camera and block interactions do not work.

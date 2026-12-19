@@ -5,7 +5,7 @@
   "quant": "GSQ-RCO-IQ3_XXS",
   "run": 5,
   "agent": "opencode 2.1.2",
-  "score": 65,
+  "score": 50,
   "verdict": "PARTIAL",
   "duration_min": 20,
   "context": 131072,

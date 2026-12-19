@@ -1,6 +1,6 @@
 # Minecraft — Qwen4 35B-A3B (UD-Q6_K_XL) — run 6
 
-**Score: 60/100 — PARTIAL** (provisional; "VoxelCraft", a creative sandbox on three.js: clean rendering, 5 landscapes, correct collisions, aiming and saves. But movement is mirrored with the view direction: after turning the head by 90 degrees, "forward" walks backwards. No survival, crafting or mob)
+**Score: 45/100 — PARTIAL** (progression grid; 60/100 PARTIAL on the previous grid) (provisional; "VoxelCraft", a creative sandbox on three.js: clean rendering, 5 landscapes, correct collisions, aiming and saves. But movement is mirrored with the view direction: after turning the head by 90 degrees, "forward" walks backwards. No survival, crafting or mob)
 
 [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen4-35b-a3b/run-6/game/) · [Code](game/) · [Model](../../../../models/qwen4-35b-a3b.md)
 
@@ -22,6 +22,20 @@
 **Tips to play.** Walking is only right when looking along the start direction or its opposite.
 
 ## Score
+
+Re-scored with the progression grid of [PROTOCOL.md](../../../../PROTOCOL.md) (rendering, controls and interactions × 0.8, rounded; content re-read without crafting; progression added). The detailed table below uses the previous grid.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Rendering | 9/12 | Previous score × 0.8 |
+| Controls | 2/12 | Previous score × 0.8 |
+| Interactions | 7/12 | Previous score × 0.8 |
+| Content / UI | 4/9 | Previous content without crafting |
+| Progression | 0/15 | No drops into an inventory, no crafting |
+| Other criteria | 32/40 × min(1, 22/30) | Unchanged |
+| **Total** | **45/100** | 22 + 32 × min(1, 22/30) = 45.5 |
+
+## Score on the previous grid
 
 | Criterion | Score | Why |
 |---|---|---|
