@@ -24,6 +24,14 @@ Models ranked by their best run; click a model to see all its runs.
 
 </details>
 
+<details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/muse-glimmer-1.5-30b.md">Muse Glimmer 1.5 30B</a></b> UD-Q3_K_XL — <b>60/100</b> PARTIAL (best of 1 run: run 1) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/muse-glimmer-1.5-30b/run-1/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/muse-glimmer-1.5-30b/run-1/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/muse-glimmer-1.5-30b/run-1/game">Code</a></summary>
+
+| Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [▶ Play](https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/muse-glimmer-1.5-30b/run-1/game/) | **60/100** PARTIAL | [Notes](https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/muse-glimmer-1.5-30b/run-1/notes.md) | [Code](https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/muse-glimmer-1.5-30b/run-1/game) | UD-Q3_K_XL | 0 h 32 | 131K (KV q8_0) | 37.1 |
+
+</details>
+
 <details><summary><b><a href="https://github.com/Gretorm/local-llm-bench/blob/main/models/qwen3.8-27b.md">Qwen3.8 27B</a></b> UD-IQ3_XXS — <b>56/100</b> PARTIAL (best of 2 runs: run 1) · <a href="https://gretorm.github.io/local-llm-bench/benchmarks/minecraft/qwen3.8-27b/run-1/game/">▶ Play</a> · <a href="https://github.com/Gretorm/local-llm-bench/blob/main/benchmarks/minecraft/qwen3.8-27b/run-1/notes.md">Notes</a> · <a href="https://github.com/Gretorm/local-llm-bench/tree/main/benchmarks/minecraft/qwen3.8-27b/run-1/game">Code</a></summary>
 
 | Run | Play | Score | Notes | Code | Quant | Run time | Context window | tok/s |

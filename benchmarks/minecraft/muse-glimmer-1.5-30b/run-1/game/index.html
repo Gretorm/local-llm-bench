@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BlockCraft — Minecraft-inspired voxel sandbox</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%237ec850'/%3E%3Crect y='10' width='16' height='6' fill='%23866043'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="crosshair"></div>
+  <div id="debug" class="hidden"></div>
+  <div id="selectedName"></div>
+  <div id="statusBar">
+    <div id="hearts"></div>
+    <div id="hotbar"></div>
+    <div id="hunger"></div>
+  </div>
+  <div id="coordsHint">WASD move &middot; Mouse look &middot; Left break &middot; Right place &middot; E inventory &middot; F fly &middot; F3 debug</div>
+</div>
+
+<!-- Touch controls -->
+<div id="touchControls" class="hidden">
+  <div id="joystick"><div id="joystickKnob"></div></div>
+  <div id="touchButtons">
+    <button id="touchJump">▲</button>
+    <button id="touchFly">FLY</button>
+    <button id="touchBreak">⛏</button>
+    <button id="touchPlace">▣</button>
+  </div>
+</div>
+
+<!-- Title screen -->
+<div id="titleScreen" class="screen">
+  <div class="title-wrap">
+    <h1 class="game-title"><span>Block</span><span class="title-craft">Craft</span></h1>
+    <p class="subtitle">A Minecraft-inspired voxel sandbox &middot; original code &amp; art</p>
+    <div class="menu-box">
+      <button id="btnPlay" class="mc-btn big">▶&nbsp; Play World</button>
+      <button id="btnNewWorld" class="mc-btn">New World…</button>
+      <button id="btnHow" class="mc-btn">How to Play</button>
+      <button id="btnSettings" class="mc-btn">Settings</button>
+      <div class="seed-row">
+        <label for="seedInput">World seed</label>
+        <input id="seedInput" type="text" placeholder="Random (leave empty)" autocomplete="off">
+      </div>
+      <p id="saveInfo" class="save-info"></p>
+    </div>
+    <p class="footer">BlockCraft 1.0 &middot; Runs entirely in your browser &middot; No installation, no downloads<br>
+    Keyboard + mouse recommended. Worlds are saved in this browser (localStorage).</p>
+  </div>
+</div>
+
+<!-- Loading -->
+<div id="loadingScreen" class="screen hidden">
+  <div class="loading-box">
+    <h2>Generating world…</h2>
+    <div class="progress-track"><div id="progressBar"></div></div>
+    <p id="loadingText">Carving terrain</p>
+  </div>
+</div>
+
+<!-- Pause -->
+<div id="pauseMenu" class="screen hidden">
+  <div class="panel">
+    <h2>Game Menu</h2>
+    <button id="btnResume" class="mc-btn">Back to Game</button>
+    <button id="btnSave" class="mc-btn">Save World</button>
+    <button id="btnPauseSettings" class="mc-btn">Settings</button>
+    <button id="btnQuitTitle" class="mc-btn">Save &amp; Quit to Title</button>
+  </div>
+</div>
+
+<!-- Settings -->
+<div id="settingsMenu" class="screen hidden">
+  <div class="panel">
+    <h2>Settings</h2>
+    <label class="setting">Render distance <span id="rdValue">6</span> chunks
+      <input id="optRenderDistance" type="range" min="4" max="10" step="1" value="6">
+    </label>
+    <label class="setting">Field of view <span id="fovValue">75</span>°
+      <input id="optFov" type="range" min="60" max="110" step="1" value="75">
+    </label>
+    <label class="setting">Sound volume <span id="volValue">70</span>%
+      <input id="optVolume" type="range" min="0" max="100" step="5" value="70">
+    </label>
+    <label class="setting check"><input id="optDayCycle" type="checkbox" checked> Day / night cycle</label>
+    <label class="setting check"><input id="optClouds" type="checkbox" checked> Clouds</label>
+    <label class="setting check"><input id="optSound" type="checkbox" checked> Sound effects</label>
+    <button id="btnSettingsDone" class="mc-btn">Done</button>
+  </div>
+</div>
+
+<!-- How to play -->
+<div id="helpMenu" class="screen hidden">
+  <div class="panel wide">
+    <h2>How to Play</h2>
+    <div class="help-grid">
+      <div><b>Move</b><span>W A S D</span></div>
+      <div><b>Look</b><span>Mouse (click to lock)</span></div>
+      <div><b>Jump / swim up</b><span>Space</span></div>
+      <div><b>Sprint</b><span>Ctrl or double-tap W</span></div>
+      <div><b>Sneak (slow)</b><span>Shift</span></div>
+      <div><b>Break block</b><span>Left click (hold)</span></div>
+      <div><b>Place block</b><span>Right click (hold)</span></div>
+      <div><b>Pick block</b><span>Middle click</span></div>
+      <div><b>Hotbar</b><span>1–9 or mouse wheel</span></div>
+      <div><b>Inventory</b><span>E</span></div>
+      <div><b>Fly on/off</b><span>F (Space up, Shift down)</span></div>
+      <div><b>Debug</b><span>F3</span></div>
+      <div><b>Pause</b><span>Esc</span></div>
+      <div><b>Save</b><span>Automatic, and in the pause menu</span></div>
+    </div>
+    <p class="note">Creative mode: unlimited blocks, no hunger, no fall damage. Dig, build, fly — the world is generated
+    from a seed and your edits are saved in this browser. TNT explodes when broken. Bedrock cannot be broken.</p>
+    <button id="btnHelpDone" class="mc-btn">Done</button>
+  </div>
+</div>
+
+<!-- Inventory -->
+<div id="inventory" class="screen hidden">
+  <div class="panel inventory-panel">
+    <h2>Creative Inventory</h2>
+    <p class="note">Click a block to put it in the selected hotbar slot, then press <b>E</b> to close and build.</p>
+    <div id="invGrid"></div>
+    <div id="invHotbar"></div>
+    <button id="btnInvDone" class="mc-btn">Done (E)</button>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+<script src="game.js"></script>
+</body>
+</html>
